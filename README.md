@@ -1,33 +1,79 @@
-# Gkariel ModLoad — SENRAN KAGURA
+# SENRAN KAGURA — ModLoad & Modding Tools
 
-**Português (Brasil)** | [English](README.en.md)
+## English
 
-Projeto independente de carregadores de mods para jogos SENRAN KAGURA no PC (Windows x64). Os pacotes são específicos para cada jogo e permitem carregar traduções, texturas e outros recursos compatíveis.
+A collection of mod loaders and modding tools for SENRAN KAGURA games on PC.
 
-## Escolha seu jogo
+This project aims to make translations, texture modifications and community mods easier to create, install and manage.
 
-| Jogo | Versão do pacote / motor | Download | Documentação |
-| --- | --- | --- | --- |
-| SENRAN KAGURA ESTIVAL VERSUS | V1 / V5.25 Beta | [Release Estival](../../releases/tag/v1.0-beta) | [Instalação e código](estival/README.md) |
-| SENRAN KAGURA Burst Re:Newal | V3 Beta / V0.2 | [Release Burst](../../releases/tag/burst-v3-beta) | [Instalação e código](burst/README.md) |
+## Downloads
 
-Os links específicos ficam disponíveis quando as respectivas Releases forem publicadas. Também é possível consultar [todas as Releases](../../releases) pelo menu do GitHub.
+| Game | ModLoad | Status |
+|---|---|---|
+| Estival Versus | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Available — Beta |
+| Burst Re:Newal | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Available — Beta |
+| Peach Ball | Coming soon | In development |
+| Reflexions | Coming soon | Experimental |
+| Bon Appétit! | Coming soon | Experimental |
+| Ninja Wars | Coming soon | Experimental |
 
-## Para jogadores
+Each game requires its own compatible ModLoad version.
 
-1. Baixe o ZIP principal correspondente ao **seu jogo** na seção Releases. Não utilize o ZIP Engine Source ou os arquivos automáticos Source code do GitHub como instalador.
-2. Feche o jogo, faça backup de DLLs e carregadores existentes e siga o manual específico do jogo.
-3. Coloque os mods compatíveis na pasta `modload`. A tradução PT-BR é distribuída separadamente. Não extraia ZIPs diferenciais com manifesto `modload.json`.
-4. Consulte os logs e o manual do jogo se houver falhas.
+## Modding Tools
 
-Não misture os arquivos do Estival e do Burst. Ambos são Beta; não existe garantia de compatibilidade universal. Os modos de prioridade, mesclagem de texto e recursos suportados variam por jogo.
+- **Texture Manager:** texture extraction, replacement, adaptation between compatible games and mod creation.
+- **Text Manager:** translation, text editing and mod creation.
+- **Multilingual Font Editor:** font editing and glyph generation for additional languages.
 
-## Para desenvolvedores
+These tools are currently in development and will be published in this repository when ready.
 
-O código disponível está separado em [`estival/`](estival/) e [`burst/`](burst/). Cada pasta inclui motor C#, preparador PowerShell, gerenciador HTML, manuais, instruções de compilação do motor e avisos de licença. Os fontes nativos dos ASIs não estão disponíveis nestes pacotes; não é possível recompilar o carregador completo somente com este repositório.
+## Installation
 
-Os binários de uso estão nas Releases. Consulte os hashes SHA-256 e as notas de terceiros. O Ultimate ASI Loader distribuído é um componente separado de ThirteenAG; veja a licença e os avisos em cada pasta.
+Download the ModLoad package for your game and follow the instructions provided on its release page.
 
-## Créditos e licença
+Translations and texture mods are distributed separately.
 
-GK — desenvolvimento; GPT-6.2 — auxílio de IA. [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) por ThirteenAG e colaboradores, com licença própria. [MIT](LICENSE.txt) para o código publicado do ModLoad. Projeto de fãs não oficial. Nenhum jogo completo, executável do jogo ou tradução é distribuído neste repositório.
+---
+
+## Português — Brasil
+
+Uma coleção de ModLoaders e ferramentas de modding para os jogos da franquia SENRAN KAGURA no PC.
+
+O objetivo deste projeto é facilitar a criação, instalação e gerenciamento de traduções, modificações de texturas e outros mods da comunidade.
+
+## Downloads
+
+| Jogo | ModLoad | Situação |
+|---|---|---|
+| Estival Versus | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Disponível — Beta |
+| Burst Re:Newal | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Disponível — Beta |
+| Peach Ball | Em breve | Em desenvolvimento |
+| Reflexions | Em breve | Experimental |
+| Bon Appétit! | Em breve | Experimental |
+| Ninja Wars | Em breve | Experimental |
+
+Cada jogo necessita de sua própria versão compatível do ModLoad.
+
+## Ferramentas de modding
+
+- **Gerenciador de Texturas:** extração, substituição, adaptação de texturas entre jogos compatíveis e criação de mods.
+- **Gerenciador de Textos:** tradução, edição de textos e criação de mods.
+- **Editor de Fontes Multilíngue:** edição de fontes e geração de glifos para idiomas adicionais.
+
+Essas ferramentas estão em desenvolvimento e serão publicadas neste repositório quando estiverem prontas.
+
+## Instalação
+
+Baixe o pacote do ModLoad correspondente ao seu jogo e siga as instruções disponíveis na página da versão.
+
+Traduções e mods de texturas são distribuídos separadamente.
+
+---
+
+## Disclaimer / Aviso
+
+This is an unofficial community project and is not affiliated with the original developers or publishers.
+
+Este é um projeto não oficial da comunidade, sem vínculo com os desenvolvedores ou distribuidores originais.
+
+Third-party
