@@ -1,0 +1,135 @@
+PACOTE DE CÓDIGO-FONTE: não contém dinput8.dll nem ASI. As instruções abaixo referem-se ao ZIP principal.
+
+SENRAN MODLOADER - ESTIVAL VERSUS (PC X64)
+VERSÃO V5.25 BETA
+
+INSTALACAO (ARRASTAR E SOLTAR)
+1) Jogo fechado: extraia o CONTEUDO do ZIP principal na mesma pasta do
+   SKEstivalVersus.exe. Nunca sobrescreva a pasta GameData.
+2) Mantenha dinput8.dll e SenranModLoad_V5.asi junto ao executável do jogo.
+   O ZIP principal inclui o Ultimate ASI Loader x64 de ThirteenAG (MIT),
+   necessário para carregar o ASI. Faça backup de uma DLL existente antes
+   de substituir; não instale dois carregadores conflitantes.
+   https://github.com/ThirteenAG/Ultimate-ASI-Loader
+3) Coloque os mods (.zip/.rar/.7z/.cat etc.) dentro da pasta modload.
+   Mantenha ZIPs compatíveis compactados. Se RAR/7z não funcionar,
+   extraia seu conteúdo em uma pasta separada dentro de modload.
+4) Inicie pela Steam. A primeira preparação pode ser mais lenta; o cache
+   acelera aberturas seguintes. Uma tela preta temporária pode ocorrer
+   durante a preparação; aguarde. Se persistir, consulte os logs.
+5) Abra GERENCIADOR_MODLOAD.html no Edge/Chrome; autorize a pasta modload.
+   Arraste os mods para mudar prioridades, ative/desative caixas.
+   AS ALTERACOES SAO SALVAS AUTOMATICAMENTE em modload_order.json.
+   Existe também botão Salvar agora e Baixar JSON.
+
+PRIORIDADE E CONFLITOS
+- No gerenciador: o mod MAIS ACIMA tem maior prioridade (número menor).
+- No JSON: valor NUMERICO MAIOR tem maior prioridade. Exemplo:
+  {"schema":"senran-modload-order-v1","text_priority_mode":"changes",
+   "mods":[{"path":"Visual.zip","enabled":true,"priority":500},
+           {"path":"Outro.zip","enabled":true,"priority":100}]}
+- "text_priority_mode":"changes": favorece mod com mais registros de
+  texto editados em colisões; "manual": respeita sua ordem.
+- NÃO há prioridades por prefixo numérico de ZIP ou pasta nesta versão.
+- CATs de modelo trocados inteiramente NÃO são mesclados: 1 vencedor por CAT.
+- O gerenciador identifica CATs e destinos do manifesto recursos-v1 em ZIPs. A análise é potencial, usa o caminho primário e não inspeciona RAR/7z.
+- Patches de EXE específicos possuem tratamento separado no ASI.
+
+TIPOS DE RECURSO E LIMITES
+.cat   CAT substituído ou mesclado quando possível; modelos podem exigir
+       substituição integral.
+.zip   CAT/BIN/ACB/AWB dentro do ZIP, ou pacote de patches com modload.json.
+.rar   Leitura via tar.exe do Windows compatível; sem necessidade de 7-Zip/WinRAR quando tar.exe for compatível. Outros ambientes/arquivos podem não funcionar.
+.7z    Leitura conforme compatibilidade do tar.exe/Windows.
+.bin   Arquivo GameData existente, substituição integral.
+.acb   Metadados de áudio como arquivo integral.
+.awb   Banco de áudio como arquivo integral.
+.lds   Fonte, por patch diferencial com manifesto.
+.sdp   Patch diferencial só dentro de ZIP com manifesto modload.json.
+.dds   Suportado como recurso dentro de CAT/manifesto, NÃO avulso.
+.usm   Overlay específico de legendas (3 vídeos da tradução); não carrega
+       automaticamente arquivos .usm avulsos.
+.asi   É a extensão do ModLoader, mas ASIs de terceiros dentro de modload
+       NÃO são automaticamente instalados.
+.exe/.bat/.ps1 dentro de mods não são executados pelo ModLoader.
+Patches reconhecidos de executável (por exemplo, certos mods Nexus)
+funcionam somente quando a versão/bytes esperados correspondem.
+
+COMPATIBILIDADE EXTERNA: ASPECTMOD
+- Instale e restaure o SenranKaguraAspectMOD pelo instalador ORIGINAL
+  do autor. O ModLoader não incorpora nem redistribui essa ferramenta.
+- Compatibilidade prevista com AspectMOD 16:9; não é garantia universal.
+- CATs de câmera podem entrar em conflito com outros CATs de mods.
+
+TRADUCAO PT-BR 1.0.8 - 4 ARQUIVOS DISPONIVEIS EM DOWNLOAD SEPARADO
+1) SENRAN_ESTIVAL_PTBR_108_01_COMPLETA_ROUPAS_GRAFICOS.zip     - tudo PT-BR, roupas PT, UI PT.
+2) SENRAN_ESTIVAL_PTBR_108_02_NOMES_ORIGINAIS_GRAFICOS.zip - tudo PT-BR, roupas originais, UI PT.
+3) SENRAN_ESTIVAL_PTBR_108_03_TEXTOS_ROUPAS_PTBR.zip     - textos PT/roupas PT, sem UI PT.
+4) SENRAN_ESTIVAL_PTBR_108_04_TEXTURAS_PTBR_AVULSAS.zip       - somente UI PT, complementar.
+Escolha APENAS UMA entre 1, 2 e 3; a 4 pode complementar a 3,
+mas é desnecessária quando já usa 1 ou 2.
+Instale os ZIPs DIRETAMENTE dentro de modload, sem extrair.
+Mantenha os nomes EXATOS listados acima (sem sufixos Nexus), pois o
+preparador USM procura esses nomes.
+Mantenha backup dos seus mods.
+
+COMPONENTES OPERACIONAIS
+dinput8.dll (Ultimate ASI Loader x64, ThirteenAG)
+SenranModLoad_V5.asi
+modload/MODLOAD_PREPARAR_V5.ps1
+modload/ModLoadEngineV5.cs
+modload/ENGINE_SHA256.txt
+modload/USM_PREPARAR_V5_10.ps1
+GERENCIADOR_MODLOAD.html (opcional após salvar prioridades)
+
+SEGURANCA E LIMITACOES
+- Sem BAT, sem mod da Nexus embutido, sem assets originais integrais.
+- A preparação usa PowerShell + compilação C# local no Windows.
+- Código executável (ASI) pode exigir análise manual pela Nexus.
+- NUNCA copie arquivos de mod diretamente para GameData pelo ModLoader.
+- O carregador ASI x64 necessário acompanha o ZIP principal: dinput8.dll,
+  Ultimate ASI Loader, ThirteenAG. Consulte THIRD_PARTY_NOTICES.txt e
+  LICENSE_Ultimate_ASI_Loader.txt.
+- A compatibilidade depende de formato, patches e prioridades.
+- Lançamento Beta. Compatibilidade com Windows 7/8.1 não confirmada.
+
+LOGS: modload/SenranModLoad_Prepare.log,
+      modload/SenranModLoad_USM.log,
+      modload/SenranModLoad_NexusCompat.log
+
+CODIGO/Licenca: MIT, LICENSE.txt. Fontes do motor C#, scripts PowerShell e HTML disponíveis; fonte nativa do ASI não incluída neste pacote.
+
+
+COMPATIBILIDADE COM SKEV BODY SCALES (FERRAMENTA DE TERCEIROS)
+- O SKEV Body Scales.exe edita SOMENTE GameData/Binary/Param/Player/plbodyscl.bin.
+  NAO e necessario alterar o EXE do jogo para usar Body Scales.
+- Execute a ferramenta ORIGINAL com o jogo fechado. Faça backup do .bin original.
+- Mods da Nexus tambem podem substituir o mesmo .bin (ex.: Super Sonico).
+- Para manter as alteracoes do Body Scales em caso de conflito, marque no
+  gerenciador: "Dar prioridade ao arquivo de Body Scales ja presente no jogo".
+  Isso adiciona prefer_game_body_scales=true em modload_order.json.
+- A preferencia nao mescla transformacoes de dois arquivos .bin. Ela faz o jogo
+  ler diretamente o .bin ja editado no GameData. Os demais CATs/arquivos do mod
+  continuam normalmente. A opção fica desativada por padrão.
+- A opcao deixa o arquivo GameData original intocado pelo ModLoader.
+- Se editar Body Scales com o jogo aberto ou em uso pelo jogo, pode falhar;
+  feche o jogo antes de salvar.
+
+TEMPO NA PRIMEIRA EXECUCAO
+- A busca inicial das ancoras das legendas tenta offsets proximos antes
+  da varredura extensa (SHA-256 sempre validado). Se nao encontrar, preserva
+  a busca conservadora original.
+- Copias fisicas grandes (ex.: arquivos USM de varios gigabytes e AWB) ainda
+  precisam ser processadas na primeira instalacao e podem demorar conforme
+  o disco; o cache acelera as proximas inicializacoes.
+- Esta versao NAO executa nem inclui SKEV Body Scales.exe.
+- Windows x64, PowerShell e .NET Framework são necessários. O gerenciador
+  HTML funciona offline em Chrome/Edge; Python não é necessário.
+
+DESINSTALAÇÃO
+Com o jogo fechado, retire SenranModLoad_V5.asi da raiz para desativar o ModLoader. Faça backup da pasta modload antes de remover os arquivos do pacote; mantenha dinput8.dll se outros mods dependem dela; caso contrário, remova-a ou restaure seu backup anterior. Não apague GameData.
+
+CRÉDITOS
+GK — desenvolvimento do Senran ModLoader, com auxílio do GPT-6.2.
+ThirteenAG — Ultimate ASI Loader (licença MIT própria).
+Consulte LICENSE.txt para a licença do ModLoader.

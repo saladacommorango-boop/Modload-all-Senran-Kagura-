@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Senran ModLoader — Priorities</title>
+<style>
+:root{color-scheme:dark;--bg:#10131d;--panel:#1c2230;--panel2:#252d3d;--accent:#77b3ff;--good:#88d2aa;--warn:#ffd18a;--text:#f1f4fa;--muted:#a4afc1;--edge:#3a4658}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(120deg,#142239,#252034);border-bottom:1px solid var(--edge);padding:24px max(18px,calc((100% - 1160px)/2))}h1{font-size:1.65rem;margin:0 0 5px}h2{font-size:1.05rem;margin:0 0 12px}p{line-height:1.55;margin:6px 0;color:var(--muted)}main{max-width:1160px;margin:0 auto;padding:20px 18px 42px}.flex{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.gap{gap:16px}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:18px;margin:15px 0}.small{font-size:.85rem}.muted{color:var(--muted)}.pill{display:inline-block;padding:3px 9px;background:#33435b;border-radius:999px;color:#dbe9ff;font-size:.78rem}.good{color:var(--good)}.warn{color:var(--warn)}button{border:1px solid #4b6083;background:#2b4166;color:white;padding:10px 14px;border-radius:8px;font:inherit;cursor:pointer}button:hover:not(:disabled){background:#34557f}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:#23649a;border-color:#4b9cd8;font-weight:600}button.ghost{background:#252c3d;border-color:#3d506e}button.icon{padding:5px 10px}input[type=search]{min-width:220px;max-width:420px;background:#111b2d;border:1px solid var(--edge);border-radius:8px;padding:10px;color:white;font:inherit;flex:1}select{background:#111b2d;border:1px solid var(--edge);border-radius:7px;padding:8px;color:white}label{cursor:pointer}.grow{flex:1}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.stats span{border:1px solid var(--edge);background:#202a3b;border-radius:8px;padding:8px 12px}.notice{border-left:3px solid var(--warn);padding:11px;background:#332b25;border-radius:4px;color:#ffebc9}.success{border-left:3px solid var(--good);padding:10px;background:#1b302b;color:#e2fff2}.files{max-height:510px;overflow:auto;border:1px solid var(--edge);border-radius:9px;background:#151b27}.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #303a4a;padding:9px 10px;min-width:500px}.item:last-child{border:0}.item.selected{background:#283955}.item .rank{font-size:.85rem;min-width:36px;font-weight:700;color:var(--accent)}.item .desc{flex:1;min-width:0}.item .name{font-weight:600;overflow-wrap:anywhere}.item .meta{font-size:.75rem;color:var(--muted);margin-top:3px}.item .btns{display:flex;gap:4px}.item input[type=checkbox]{width:17px;height:17px;accent-color:#7cbeff}.item label{flex:1}.item .off{opacity:.47}.conflicts{max-height:300px;overflow:auto;display:grid;gap:7px}.conflict{background:#242f3e;border-radius:7px;padding:9px}.conflict strong{overflow-wrap:anywhere}.conflict div{color:var(--muted);font-size:.84rem;margin-top:4px;overflow-wrap:anywhere}.foot{font-size:.81rem;color:var(--muted)}code{font-family:Consolas,monospace;color:#bcd9ff;overflow-wrap:anywhere}a{color:#abccff}@media(max-width:570px){header{padding:18px}main{padding:12px}h1{font-size:1.35rem}.panel{padding:12px}.item{min-width:430px}}
+
+.stats > span > span[data-i18n]{border:0;background:none;padding:0;border-radius:0}.language-switch{white-space:nowrap;padding:5px 10px;font-size:.8rem;align-self:flex-start}
+</style>
+</head>
+<body>
+<header><div class="flex"><div class="grow"><h1>Senran ModLoader <span class="pill" data-i18n="0">Priority manager</span></h1><p data-i18n="1">Estival Versus · Independent of the translation editor · Works offline, no BAT or Python required</p></div><div class="pill" data-i18n="2">Higher on the list = higher priority</div><button aria-label="Switch language / Alterar idioma" class="ghost language-switch" id="language" type="button">PT-BR</button></div></header>
+<main>
+<section class="panel"><h2 data-i18n="3">1 · Select mods</h2><p data-i18n="4">Open the game’s <code>modload</code> folder. In Edge/Chrome, the manager requests permission to read the folder and save settings only. You can also select the main game folder.</p><div class="flex"><button class="primary" data-i18n="5" id="open">Choose game / modload folder</button><button class="ghost" data-i18n="6" disabled="" id="scan">Refresh list</button><button class="ghost" data-i18n="7" disabled="" id="export">Download JSON</button><button class="primary" data-i18n="8" disabled="" id="save">Save now</button></div><p data-i18n="9" id="status" role="status">No folder opened.</p><p class="small" data-i18n="10">If your browser does not allow direct saving, use “Download JSON” and place <code>modload_order.json</code> in <code>modload</code>.</p></section>
+<section class="panel"><div class="flex"><div class="grow"><h2 data-i18n="11">2 · Mod priority</h2><p data-i18n="12">Drag items or use the arrows. The first item wins conflicts, subject to the text priority setting. Unchecking a box disables the entire mod; it does not delete any files.</p></div><div class="flex"><label data-i18n="13" for="textmode">When two mods modify the same text:</label><select id="textmode"><option data-i18n="14" value="changes">Protect the more complete translation (recommended)</option><option data-i18n="15" value="manual">Follow the selected order</option></select></div></div><div class="stats"><span><strong id="count">0</strong><span data-i18n="31"> mods/groups</span></span><span><strong id="enabled">0</strong><span data-i18n="32"> active</span></span><span><strong id="conflictcount">0</strong><span data-i18n="33"> potential conflicts</span></span></div><div class="flex" style="margin-bottom:10px"><input aria-label="Filter by name" id="filter" placeholder="Filter by file name..." type="search"/><button class="ghost" data-i18n="16" disabled="" id="up">↑ Higher priority</button><button class="ghost" data-i18n="17" disabled="" id="down">↓ Lower priority</button></div><div aria-label="Mod list" class="files" id="list"><p data-i18n="18" style="padding:14px">Choose the folder above to list your mods.</p></div></section>
+<section class="panel"><h2 data-i18n="19">3 · SKEV Body Scales compatibility</h2>
+<p data-i18n="20"><strong>SKEV Body Scales.exe</strong> is an external editor: it modifies <code>GameData/Binary/Param/Player/plbodyscl.bin</code>, not the game executable. Keep using the original author’s program outside the ModLoader.</p>
+<div class="flex" style="align-items:flex-start"><input disabled="" id="bodyscales" style="margin-top:5px;width:18px;height:18px" type="checkbox"><label for="bodyscales"><strong data-i18n="21">Prioritize the Body Scales file already in the game</strong><div class="small muted" data-i18n="22">If a mod also contains <code>plbodyscl.bin</code>, it will not replace the file you edited using the original program. The mod’s other resources will remain active.</div></label></input></div>
+<p class="small warn" data-i18n="23">Enable only if you use SKEV Body Scales. This option does not merge scales from different mods. Edit scales while the game is closed.</p>
+</section>
+<section class="panel"><h2 data-i18n="24">4 · File conflicts</h2><p data-i18n="25">The manager reads resource names inside ZIPs and targets declared in modload.json without extracting game assets. The ModLoad can load <strong>RAR and 7z</strong> archives, but this HTML manager cannot inspect their contents. A listed conflict is <em>potential</em>: the ModLoad may merge text and textures.</p><div class="conflicts" id="conflicts"><p data-i18n="26">Not analyzed yet.</p></div><p class="small warn" id="unknown"></p></section>
+<section class="panel"><h2 data-i18n="27">Quick start</h2><p data-i18n="28">Put ZIP, RAR, 7z or CAT files in <code>modload</code>; ZIP/RAR mods do not need to be extracted when archive support is available. Open this manager and arrange the mods by priority. Priorities are saved automatically; <b>Save now</b> is also available. Then launch the game through Steam.</p><div class="notice" data-i18n="29">The load order does not install DLCs or guarantee that two models replacing the same CAT can be merged. For incompatible model CAT files, the higher-priority mod wins. Known executable patches are controlled by the presence of their ZIP and have their own rules.</div><p class="foot" data-i18n="30">No internet, external libraries, installation or telemetry. Original game files and mods are not modified.</p></section>
+<p class="foot">Senran ModLoader V5.25 Beta · GK · Ultimate ASI Loader: ThirteenAG</p>
+</main>
+<script>
+'use strict';
+const EXT=new Set(['.cat','.zip','.rar','.7z','.bin','.acb','.awb']);
+const IGNORE=new Set(['_override','_sistema','_desativados','_v5_work','_usm_cache']);
+let rootHandle=null, rows=[], inventory=[], selection=-1, mode='changes', preferGameBodyScales=false;
+let dirtyRevision=0, saveTimer=null, writeChain=Promise.resolve();
+const $=id=>document.getElementById(id);
+
+// UI language only; never touches mod settings or game files.
+const UI_STRINGS = [["Gerenciador de prioridades", "Priority manager"], ["Estival Versus · Independente do editor de traduções · Funciona offline, sem BAT e sem Python", "Estival Versus · Independent of the translation editor · Works offline, no BAT or Python required"], ["Mais acima = maior prioridade", "Higher on the list = higher priority"], ["1 · Selecionar os mods", "1 · Select mods"], ["Abra a pasta <code>modload</code> do jogo. No Edge/Chrome, o gerenciador pede permissão para ler a pasta e salvar apenas as configurações. Você também pode selecionar a pasta principal do jogo.", "Open the game’s <code>modload</code> folder. In Edge/Chrome, the manager requests permission to read the folder and save settings only. You can also select the main game folder."], ["Escolher pasta do jogo / modload", "Choose game / modload folder"], ["Atualizar lista", "Refresh list"], ["Baixar JSON", "Download JSON"], ["Salvar agora", "Save now"], ["Nenhuma pasta aberta.", "No folder opened."], ["Se o navegador não permitir salvar diretamente, use “Baixar JSON” e coloque o arquivo <code>modload_order.json</code> em <code>modload</code>.", "If your browser does not allow direct saving, use “Download JSON” and place <code>modload_order.json</code> in <code>modload</code>."], ["2 · Prioridade dos mods", "2 · Mod priority"], ["Arraste ou use as setas. O primeiro item ganha nos conflitos. Desmarcar uma caixa desativa o mod inteiro; não apaga nenhum arquivo.", "Drag items or use the arrows. The first item wins conflicts, subject to the text priority setting. Unchecking a box disables the entire mod; it does not delete any files."], ["Quando dois mods alteram o mesmo texto:", "When two mods modify the same text:"], ["Proteger a tradução mais completa (recomendado)", "Protect the more complete translation (recommended)"], ["Respeitar a ordem escolhida", "Follow the selected order"], ["↑ Mais prioridade", "↑ Higher priority"], ["↓ Menos prioridade", "↓ Lower priority"], ["Escolha a pasta acima para listar os mods.", "Choose the folder above to list your mods."], ["3 · Compatibilidade com SKEV Body Scales", "3 · SKEV Body Scales compatibility"], ["O <strong>SKEV Body Scales.exe</strong> é um editor externo: ele modifica <code>GameData/Binary/Param/Player/plbodyscl.bin</code>, e não o executável do jogo. Continue usando o programa original do autor, fora do ModLoader.", "<strong>SKEV Body Scales.exe</strong> is an external editor: it modifies <code>GameData/Binary/Param/Player/plbodyscl.bin</code>, not the game executable. Keep using the original author’s program outside the ModLoader."], ["Dar prioridade ao arquivo de Body Scales já presente no jogo", "Prioritize the Body Scales file already in the game"], ["Se um mod também contiver <code>plbodyscl.bin</code>, ele não substituirá o arquivo que você editou pelo programa original. Os outros recursos do mod continuarão ativos.", "If a mod also contains <code>plbodyscl.bin</code>, it will not replace the file you edited using the original program. The mod’s other resources will remain active."], ["Ative somente se estiver usando o SKEV Body Scales. Essa escolha não mescla escalas de dois mods diferentes. Edite as escalas com o jogo fechado.", "Enable only if you use SKEV Body Scales. This option does not merge scales from different mods. Edit scales while the game is closed."], ["4 · Conflitos encontrados nos arquivos", "4 · File conflicts"], ["O gerenciador lê os nomes dos recursos dentro dos ZIPs e os destinos declarados em modload.json, sem descompactar os recursos do jogo. <strong>RAR e 7z</strong> são carregados pelo ModLoad, mas este gerenciador HTML não consegue inspecionar os arquivos internos deles. Um conflito listado é <em>potencial</em>: o ModLoad pode combinar textos e texturas.", "The manager reads resource names inside ZIPs and targets declared in modload.json without extracting game assets. The ModLoad can load <strong>RAR and 7z</strong> archives, but this HTML manager cannot inspect their contents. A listed conflict is <em>potential</em>: the ModLoad may merge text and textures."], ["Sem análise ainda.", "Not analyzed yet."], ["Uso rápido", "Quick start"], ["Coloque os ZIP, RAR, 7z ou CAT na pasta <code>modload</code>; não é necessário descompactar o ZIP/RAR do mod. Abra este gerenciador, organize por prioridade e as prioridades são salvas automaticamente; <b>Salvar agora</b> também está disponível. Depois abra o jogo pela Steam.", "Put ZIP, RAR, 7z or CAT files in <code>modload</code>; ZIP/RAR mods do not need to be extracted when archive support is available. Open this manager and arrange the mods by priority. Priorities are saved automatically; <b>Save now</b> is also available. Then launch the game through Steam."], ["A ordem não instala DLCs nem garante que dois modelos que substituem o mesmo CAT possam ser mesclados. Para arquivos CAT de modelos incompatíveis, vence o mod com maior prioridade. Patches de executável conhecidos são controlados por presença do ZIP e têm regras próprias.", "The load order does not install DLCs or guarantee that two models replacing the same CAT can be merged. For incompatible model CAT files, the higher-priority mod wins. Known executable patches are controlled by the presence of their ZIP and have their own rules."], ["Sem internet, bibliotecas externas, instalação ou telemetria. Arquivos originais do jogo e mods não são modificados.", "No internet, external libraries, installation or telemetry. Original game files and mods are not modified."], [" mods/grupos", " mods/groups"], [" ativos", " active"], [" possíveis conflitos", " potential conflicts"]];
+const UI_ERRORS = {"Não foi encontrada a pasta modload. Escolha a pasta do jogo ou modload.": "The modload folder was not found. Choose the game folder or modload.", "ZIP sem diretório central": "ZIP has no central directory", "ZIP64: visualização não implementada": "ZIP64: preview not implemented", "ZIP fora dos limites de visualização": "ZIP exceeds preview limits", "Diretório ZIP inválido": "Invalid ZIP directory", "Entrada ZIP incompleta": "Incomplete ZIP entry", "Manifesto ZIP protegido ou fora dos limites": "ZIP manifest is protected or exceeds limits", "Cabeçalho ZIP inválido": "Invalid ZIP header", "Manifesto ZIP incompleto": "Incomplete ZIP manifest", "Manifesto ZIP excede tamanho declarado": "ZIP manifest exceeds declared size", "Compressão do manifesto não suportada": "Unsupported manifest compression", "Tamanho do manifesto divergente": "Manifest size mismatch", "Formato de manifesto não inspecionado": "Manifest format not inspected", "Tipo de recurso não inspecionado": "Resource type not inspected"};
+let lang='en',lastStatus=null,lastConflicts=null;
+function tr(pt,en){return lang==='pt-BR'?pt:en;}
+function errorText(message){return lang==='pt-BR'?message:(UI_ERRORS[message]||message);}
+function applyLanguage(){
+  document.documentElement.lang=lang;
+  document.title=tr('Senran ModLoader — Prioridades','Senran ModLoader — Priorities');
+  $('language').textContent=tr('EN','PT-BR');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const pair=UI_STRINGS[Number(el.dataset.i18n)];el.innerHTML=tr(pair[0],pair[1]);});
+  $('filter').placeholder=tr('Filtrar por nome do arquivo...','Filter by file name...');
+  $('filter').setAttribute('aria-label',tr('Filtrar por nome','Filter by name'));
+  $('list').setAttribute('aria-label',tr('Lista de mods','Mod list'));
+  if(lastStatus)$('status').textContent=lastStatus();
+  if(rootHandle)render();
+  renderConflictResults();
+}
+try{if(localStorage.getItem('senran-estival-manager-language')==='pt-BR')lang='pt-BR';}catch{}
+$('language').onclick=()=>{lang=tr('en','pt-BR');try{localStorage.setItem('senran-estival-manager-language',lang);}catch{}applyLanguage();};
+
+function esc(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));}
+function status(v,good=false){lastStatus=v;$('status').textContent=v();$('status').className=good?'good':'warn';}
+function ext(name){const i=name.lastIndexOf('.');return i<0?'':name.slice(i).toLowerCase();}
+function isAllowed(name){return EXT.has(ext(name));}
+async function findRoot(dir){if(dir.name.toLowerCase()==='modload')return dir;try{return await dir.getDirectoryHandle('modload');}catch{return null;}}
+async function walk(dir,relative,entries){for await(const [name,handle] of dir.entries()){
+  if(name.startsWith('.')||name.includes('\u0000'))continue;
+  if(handle.kind==='directory'){
+    if(IGNORE.has(name.toLowerCase()))continue;
+    // No shortcuts/symlinks: File System Access API only gives file/directory handles.
+    await walk(handle,relative?relative+'/'+name:name,entries);
+  }else if(handle.kind==='file'&&isAllowed(name)){
+    const path=(relative?relative+'/':'')+name; entries.push({path,handle});
+  }
+}}
+function groupPath(path){const parts=path.split('/');if(parts.length<2)return path;const first=parts[0];if(['gamedata','model','binary','ui','sound'].includes(first.toLowerCase()))return path;return first;}
+async function loadExisting(dir){try{const file=await(await dir.getFileHandle('modload_order.json')).getFile();const parsed=JSON.parse(await file.text());if(parsed.schema==='senran-modload-order-v1'&&Array.isArray(parsed.mods))return parsed;}catch{}return {mods:[],text_priority_mode:'changes'};}
+function makeRows(files,previous){const saved=(previous.mods||[]).filter(x=>typeof x.path==='string'&&x.path&&!x.path.startsWith('_')&&typeof x.priority==='number');
+  const active=new Map(),result=[];
+  for(const item of saved){const subset=files.filter(f=>f.path.toLowerCase()===item.path.toLowerCase()||f.path.toLowerCase().startsWith(item.path.toLowerCase()+'/'));
+    if(!subset.length||active.has(item.path.toLowerCase()))continue;
+    result.push({path:item.path,enabled:item.enabled!==false,files:subset.map(x=>x.path),originalPriority:item.priority});
+    active.set(item.path.toLowerCase(),1);
+  }
+  const grouped=new Map();
+  for(const f of files){if(result.some(r=>r.files.includes(f.path)))continue;const g=groupPath(f.path);if(!grouped.has(g))grouped.set(g,[]);grouped.get(g).push(f.path);}
+  for(const [path,names] of grouped)result.push({path,enabled:true,files:names,originalPriority:-1});
+  result.sort((a,b)=>b.originalPriority-a.originalPriority||a.path.localeCompare(b.path));
+  return result;
+}
+function render(){const q=$('filter').value.toLowerCase();const visible=rows.map((r,i)=>({...r,index:i})).filter(r=>r.path.toLowerCase().includes(q)||r.files.some(f=>f.toLowerCase().includes(q)));
+  $('count').textContent=rows.length;$('enabled').textContent=rows.filter(x=>x.enabled).length;
+  $('list').innerHTML=visible.map(r=>'<div class="item '+(selection===r.index?'selected':'')+'" data-index="'+r.index+'" draggable="true"><span class="rank">#'+(r.index+1)+'</span><input type="checkbox" data-action="toggle" '+(r.enabled?'checked':'')+' aria-label="'+tr('Ativar ','Enable ')+esc(r.path)+'"><div class="desc '+(r.enabled?'':'off')+'" data-action="select"><div class="name">'+esc(r.path)+'</div><div class="meta">'+r.files.length+tr(' arquivo(s) · ',' file(s) · ')+(r.enabled?tr('ativo','active'):tr('desativado','disabled'))+(r.path.toLowerCase().endsWith('.rar')?' · RAR':'')+'</div></div><div class="btns"><button class="icon ghost" data-action="up" aria-label="'+tr('Subir','Move up')+'" '+(r.index===0?'disabled':'')+'>↑</button><button class="icon ghost" data-action="down" aria-label="'+tr('Descer','Move down')+'" '+(r.index===rows.length-1?'disabled':'')+'>↓</button></div></div>').join('') || '<p style="padding:14px">'+tr('Nenhum mod encontrado para este filtro.','No mods found for this filter.')+'</p>';
+  $('up').disabled=selection<=0;$('down').disabled=selection<0||selection>=rows.length-1;
+}
+function shift(i,to){if(i<0||to<0||to>=rows.length)return;const [x]=rows.splice(i,1);rows.splice(to,0,x);selection=to;render();markChanged();}
+$('list').addEventListener('click',e=>{const el=e.target.closest('.item');if(!el)return;const i=+el.dataset.index, act=e.target.closest('[data-action]')?.dataset.action;if(act==='up')return shift(i,i-1);if(act==='down')return shift(i,i+1);if(act==='toggle')return;selection=i;render();});
+$('list').addEventListener('change',e=>{if(e.target.dataset.action!=='toggle')return;const el=e.target.closest('.item');rows[+el.dataset.index].enabled=e.target.checked;render();markChanged();});
+let dragged=-1;
+$('list').addEventListener('dragstart',e=>{const el=e.target.closest('.item');if(el){dragged=+el.dataset.index;e.dataTransfer.effectAllowed='move';}});
+$('list').addEventListener('dragover',e=>{if(e.target.closest('.item'))e.preventDefault();});
+$('list').addEventListener('drop',e=>{const el=e.target.closest('.item');if(!el||dragged<0)return;e.preventDefault();shift(dragged,+el.dataset.index);dragged=-1;});
+$('filter').addEventListener('input',render);$('up').onclick=()=>shift(selection,selection-1);$('down').onclick=()=>shift(selection,selection+1);
+$('textmode').onchange=()=>{mode=$('textmode').value;markChanged();};
+$('bodyscales').onchange=()=>{preferGameBodyScales=$('bodyscales').checked;markChanged();};
+function config(){return {schema:'senran-modload-order-v1',text_priority_mode:mode,prefer_game_body_scales:preferGameBodyScales,mods:rows.map((r,i)=>({path:r.path,enabled:r.enabled,priority:rows.length-i}))};}
+function downloadConfig(){const blob=new Blob([JSON.stringify(config(),null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='modload_order.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+$('export').onclick=downloadConfig;
+function markChanged(){
+  if(!rootHandle)return;
+  dirtyRevision++;
+  status(()=>tr('Prioridades alteradas. Salvamento automático em andamento...','Priorities changed. Auto-saving...'));
+  if(saveTimer!==null)clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{saveTimer=null;persist(true).catch(e=>status(()=>tr('Falha no salvamento automático: ','Auto-save failed: ')+errorText(e.message)+tr(' — clique em Salvar agora ou use Baixar JSON.',' — click Save now or use Download JSON.')));},650);
+}
+function persist(auto=false){
+  if(!rootHandle)return Promise.resolve();
+  const selectedRoot=rootHandle;
+  const snapshot=JSON.stringify(config(),null,2)+'\n';
+  const revision=dirtyRevision;
+  writeChain=writeChain.catch(()=>{}).then(async()=>{
+    if(rootHandle!==selectedRoot)return;
+    const handle=await selectedRoot.getFileHandle('modload_order.json',{create:true});
+    const writer=await handle.createWritable();
+    try{await writer.write(snapshot);await writer.close();}
+    catch(e){await writer.abort().catch(()=>{});throw e;}
+    if(rootHandle===selectedRoot&&dirtyRevision===revision){
+      status(()=>tr('Prioridades salvas automaticamente em modload_order.json. Abra o jogo para aplicar!','Priorities saved automatically to modload_order.json. Launch the game to apply!'),true);
+    }
+  });
+  return writeChain;
+}
+$('save').onclick=()=>{if(saveTimer!==null){clearTimeout(saveTimer);saveTimer=null;}persist(false).catch(e=>status(()=>tr('Não foi possível salvar: ','Could not save: ')+errorText(e.message)+tr(' — use Baixar JSON.',' — use Download JSON.')));};
+$('open').onclick=async()=>{if(!window.showDirectoryPicker){status(()=>tr('Este navegador não oferece acesso direto a pastas. Use Edge ou Chrome recente.','This browser does not support direct folder access. Use a recent version of Edge or Chrome.'));return;}try{
+  const picked=await showDirectoryPicker({mode:'readwrite',id:'senran-modload'});const root=await findRoot(picked);if(!root)throw Error('Não foi encontrada a pasta modload. Escolha a pasta do jogo ou modload.');
+  if(saveTimer!==null){clearTimeout(saveTimer);saveTimer=null;}rootHandle=root;await refresh();$('scan').disabled=false;$('save').disabled=false;$('export').disabled=false;
+}catch(e){if(e.name!=='AbortError')status(()=>tr('Não foi possível abrir: ','Could not open: ')+errorText(e.message));}};
+$('scan').onclick=refresh;
+async function refresh(){if(!rootHandle)return;status(()=>tr('Procurando os mods e lendo os nomes dos arquivos ZIP...','Looking for mods and reading ZIP file names...'));const list=[];await walk(rootHandle,'',list);list.sort((a,b)=>a.path.localeCompare(b.path));inventory=list;const old=await loadExisting(rootHandle);rows=makeRows(list,old);mode=['changes','manual'].includes(old.text_priority_mode)?old.text_priority_mode:'changes';$('textmode').value=mode;preferGameBodyScales=old.prefer_game_body_scales===true;$('bodyscales').checked=preferGameBodyScales;$('bodyscales').disabled=false;selection=-1;render();status(()=>tr('Pasta aberta: ','Folder opened: ')+rootHandle.name+' · '+list.length+tr(' arquivo(s) de mod encontrado(s).',' mod file(s) found.'),true);await analyzeConflicts(list);}
+// ZIP central directory and bounded manifest reading; never decompresses game assets.
+async function zipEntries(file){const tailLength=Math.min(file.size,65557);const buf=await file.slice(file.size-tailLength).arrayBuffer();const view=new DataView(buf);let eocd=-1;
+  for(let i=view.byteLength-22;i>=0;i--)if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  if(eocd<0)throw Error('ZIP sem diretório central');const count=view.getUint16(eocd+10,true),size=view.getUint32(eocd+12,true),start=view.getUint32(eocd+16,true);
+  if(count===65535||start===0xffffffff||size===0xffffffff)throw Error('ZIP64: visualização não implementada');
+  if(count>12000||size>12e6||start+size>file.size)throw Error('ZIP fora dos limites de visualização');
+  const central=new DataView(await file.slice(start,start+size).arrayBuffer());let pos=0;const out=[];
+  for(let i=0;i<count;i++){
+    if(pos+46>central.byteLength||central.getUint32(pos,true)!==0x02014b50)throw Error('Diretório ZIP inválido');
+    const nameLen=central.getUint16(pos+28,true),extra=central.getUint16(pos+30,true),comment=central.getUint16(pos+32,true);
+    if(pos+46+nameLen+extra+comment>central.byteLength)throw Error('Entrada ZIP incompleta');
+    const bytes=new Uint8Array(central.buffer,central.byteOffset+pos+46,nameLen);
+    const utf8=(central.getUint16(pos+8,true)&(1<<11))!==0;
+    const name=new TextDecoder(utf8?'utf-8':'windows-1252').decode(bytes).replace(/\\/g,'/');out.push({name,flags:central.getUint16(pos+8,true),method:central.getUint16(pos+10,true),compressed:central.getUint32(pos+20,true),size:central.getUint32(pos+24,true),offset:central.getUint32(pos+42,true)});
+    pos+=46+nameLen+extra+comment;
+  }
+  return out;
+}
+async function zipNames(file){return (await zipEntries(file)).map(x=>x.name);}
+async function readSmallEntry(file,e){
+  const limit=2*1024*1024;
+  if(e.flags&1||e.size>limit||e.compressed>limit||e.offset+30>file.size)throw Error('Manifesto ZIP protegido ou fora dos limites');
+  const head=new DataView(await file.slice(e.offset,e.offset+30).arrayBuffer());
+  if(head.getUint32(0,true)!==0x04034b50)throw Error('Cabeçalho ZIP inválido');
+  const start=e.offset+30+head.getUint16(26,true)+head.getUint16(28,true);
+  if(start+e.compressed>file.size)throw Error('Manifesto ZIP incompleto');
+  const data=file.slice(start,start+e.compressed);let bytes;
+  if(e.method===0)bytes=new Uint8Array(await data.arrayBuffer());
+  else if(e.method===8){
+    const reader=data.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    let chunks=[],total=0;try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>limit||total>e.size)throw Error('Manifesto ZIP excede tamanho declarado');chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}
+    bytes=new Uint8Array(total);let pos=0;for(const c of chunks){bytes.set(c,pos);pos+=c.byteLength;}
+  }else throw Error('Compressão do manifesto não suportada');
+  if(bytes.length!==e.size)throw Error('Tamanho do manifesto divergente');
+  return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+async function zipTargets(file){
+  const entries=await zipEntries(file);
+  const manifest=entries.find(e=>e.name.toLowerCase()==='modload.json');
+  if(!manifest)return entries.map(e=>normalizeTarget(e.name)).filter(Boolean);
+  const m=JSON.parse(await readSmallEntry(file,manifest));
+  if(m.schema==='senran-modload-v1'&&m.game==='Estival Versus')return entries.map(e=>normalizeTarget(e.name)).filter(Boolean);
+  if(m.schema!=='senran-modload-recursos-v1'||m.game!=='Estival Versus'||!Array.isArray(m.assets))throw Error('Formato de manifesto não inspecionado');
+  const targets=[];
+  for(const a of m.assets){if(a.enabled_by_default===false)continue;
+    if(a.type==='whole-file-delta'){
+      const paths=Array.isArray(a.target_candidates)?a.target_candidates.filter(p=>typeof p==='string'&&/^GameData\//i.test(p)):[];
+      targets.push(paths[0]||a.target_name);
+    }else if(a.type==='cat-resource-deltas')targets.push(a.target);
+    else throw Error('Tipo de recurso não inspecionado');
+  }
+  return targets.filter(p=>typeof p==='string').map(normalizeTarget).filter(Boolean);
+}
+function normalizeTarget(name){let n=name.replace(/\\/g,'/').toLowerCase();if(n.includes('(optional)'))return null;
+  const found=n.lastIndexOf('gamedata/');if(found>=0)n=n.slice(found);
+  n=n.replace(/^gamedata\/localize\/en\//,'gamedata/');
+  // A manifest package may contain per-resource patches, group conflicts by target CAT.
+  const m=n.match(/^(.*?\.cat)\/(?:dds_\d+|__cat__)\.sdp$/);if(m)n=m[1];
+  const ok=/\.(cat|bin|awb|acb|lds)$/.test(n);if(!ok)return null;
+  return n;
+}
+async function analyzeConflicts(files){const mapping=new Map();let unknown=[];let analyzed=0;
+  for(const f of files){let targets=[];const fileExt=ext(f.path);try{
+    if(fileExt==='.zip'){targets=await zipTargets(await f.handle.getFile());analyzed++;}
+    else if(fileExt==='.rar'||fileExt==='.7z'){unknown.push({path:f.path});continue;}
+    else {targets=[normalizeTarget(f.path)].filter(Boolean);}
+  }catch(e){unknown.push({path:f.path,error:e.message});continue;}
+  const owner=rows.find(r=>r.files.includes(f.path))?.path||f.path;
+  for(const target of new Set(targets)){
+    const key=target.startsWith('gamedata/')?target:'nome:'+target.split('/').at(-1);
+    if(!mapping.has(key))mapping.set(key,new Set());mapping.get(key).add(owner);
+  }
+  }
+  for(const [key,owners] of [...mapping]){if(!key.startsWith('gamedata/'))continue;const bare='nome:'+key.split('/').at(-1);if(mapping.has(bare))for(const owner of mapping.get(bare))owners.add(owner);}
+  const conflicts=[...mapping].filter(([k,set])=>set.size>1).sort((a,b)=>a[0].localeCompare(b[0]));
+  $('conflictcount').textContent=conflicts.length;
+  lastConflicts={conflicts,unknown};renderConflictResults();
+}
+function renderConflictResults(){if(!lastConflicts)return;const {conflicts,unknown}=lastConflicts;
+  $('conflicts').innerHTML=conflicts.length?conflicts.slice(0,250).map(([name,owners])=>'<div class="conflict"><strong>'+esc(name.startsWith('nome:')?tr('nome:','name:')+name.slice(5):name)+'</strong><div>'+[...owners].map(esc).join(' · ')+'</div></div>').join(''):'<p>'+tr('Nenhum destino repetido encontrado entre os arquivos que puderam ser inspecionados.','No repeated targets found among the files that could be inspected.')+'</p>';
+  $('unknown').textContent=unknown.length?unknown.length+tr(' arquivo(s) não inspecionado(s) por dentro: ',' file(s) not inspected internally: ')+unknown.slice(0,7).map(x=>x.path+(x.error?' ('+errorText(x.error)+')':'')).join('; ')+(unknown.length>7?'…':'')+tr('. O ModLoad ainda pode carregá-los.','. The ModLoad may still load them.'):'';
+}
+// Browser-only validation support. This object does not access outside files or networks.
+window.SenranModLoadManager={normalizeTarget,makeRows,config,zipNames,zipTargets,analyzeConflicts};
+
+applyLanguage();
+</script>
+</body></html>

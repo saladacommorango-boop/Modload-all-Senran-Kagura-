@@ -1,0 +1,8 @@
+Senran ModLoader V5.25 Beta
+
+GK — ModLoader development / Desenvolvimento do ModLoader
+GPT-6.2 — AI-assisted development / Auxílio de IA no desenvolvimento
+ThirteenAG — Ultimate ASI Loader
+https://github.com/ThirteenAG/Ultimate-ASI-Loader
+
+The ModLoader and Ultimate ASI Loader have separate MIT license notices.

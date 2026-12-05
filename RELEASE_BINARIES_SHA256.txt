@@ -1,0 +1,6 @@
+SHA-256 dos binários do ZIP V1 / SHA-256 of the V1 ZIP binaries
+aefcb1f8f74bf998c3f0ccf1576174da31bdb07ee37fb332aca184842bb97ffb  dinput8.dll
+d7fe4b8b424a348346b88a2bffd1774e8991643707dd27cd4a39f39c6dc93f62  SenranModLoad_V5.asi
+
+Hashes calculados dos arquivos fornecidos, não de uma compilação independente.
+Hashes computed from the supplied files, not from an independent build.
