@@ -1,0 +1,6 @@
+Ultimate ASI Loader (dinput8.dll) — x64 — 10.0.4 (embedded version metadata)
+Author: ThirteenAG / Ultimate ASI Loader contributors
+Upstream: https://github.com/ThirteenAG/Ultimate-ASI-Loader
+License: https://github.com/ThirteenAG/Ultimate-ASI-Loader/blob/master/license
+SHA-256: aefcb1f8f74bf998c3f0ccf1576174da31bdb07ee37fb332aca184842bb97ffb
+This is the exact DLL from the supplied original ModLoader ZIP. Its embedded metadata identifies the project and MIT license; no byte-for-byte comparison to an upstream release was performed. Keep upstream notices and verify provenance before publication.

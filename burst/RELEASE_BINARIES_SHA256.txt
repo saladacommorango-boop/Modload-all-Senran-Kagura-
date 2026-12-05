@@ -1,0 +1,2 @@
+b5e6fccb9928327fd956dc08c8fc8d364ece53f064cdc257513965f14e2770a9  SenranBurstModLoad.asi
+aefcb1f8f74bf998c3f0ccf1576174da31bdb07ee37fb332aca184842bb97ffb  dinput8.dll

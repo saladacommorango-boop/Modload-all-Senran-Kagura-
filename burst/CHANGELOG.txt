@@ -1,0 +1,8 @@
+V0.2 Beta — public package
+- English/PT-BR priority manager, English default.
+- Updated credits and installation instructions.
+- Optional RAR/7z handling remains experimental; RAR failed in a real test.
+- Ultimate ASI Loader binary from Estival included with notices; exact combination requires a Burst test.
+- Original ASI, C# engine and PowerShell preparer preserved.
+
+- Documentation: RC1.8 dual-base translation log behavior clarified. No runtime changes.

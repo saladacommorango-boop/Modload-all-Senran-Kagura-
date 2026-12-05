@@ -1,0 +1,6 @@
+GK — ModLoader development / Desenvolvimento do ModLoader
+GPT-6.2 — AI-assisted development / Auxílio de IA
+ThirteenAG — Ultimate ASI Loader
+https://github.com/ThirteenAG/Ultimate-ASI-Loader
+
+Separate MIT license notices are included.
