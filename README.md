@@ -9,10 +9,10 @@ This project aims to make translations, texture modifications and community mods
 ## Downloads
 
 | Game | ModLoad | Status |
-|---|---|---|
+| --- | --- | --- |
 | Estival Versus | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Available — Beta |
 | Burst Re:Newal | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Available — Beta |
-| Peach Ball | Coming soon | In development |
+| Peach Ball | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-v1.0) | Available — Beta |
 | Reflexions | Coming soon | Experimental |
 | Bon Appétit! | Coming soon | Experimental |
 | Ninja Wars | Coming soon | Experimental |
@@ -44,10 +44,10 @@ O objetivo deste projeto é facilitar a criação, instalação e gerenciamento 
 ## Downloads
 
 | Jogo | ModLoad | Situação |
-|---|---|---|
+| --- | --- | --- |
 | Estival Versus | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Disponível — Beta |
 | Burst Re:Newal | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Disponível — Beta |
-| Peach Ball | Em breve | Em desenvolvimento |
+| Peach Ball | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-v1.0) | Disponível — Beta |
 | Reflexions | Em breve | Experimental |
 | Bon Appétit! | Em breve | Experimental |
 | Ninja Wars | Em breve | Experimental |
