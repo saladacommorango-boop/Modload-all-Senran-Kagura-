@@ -74,4 +74,6 @@ This is an unofficial community project and is not affiliated with the original 
 
 Este é um projeto não oficial da comunidade, sem vínculo com os desenvolvedores ou distribuidores originais.
 
-Third-party
+Third-party components retain their respective licenses and credits.
+
+Componentes de terceiros mantêm suas respectivas licenças e créditos.
