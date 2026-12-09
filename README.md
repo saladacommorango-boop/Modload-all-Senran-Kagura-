@@ -13,9 +13,11 @@ This project aims to make translations, texture modifications and community mods
 | Estival Versus | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Available — Beta |
 | Burst Re:Newal | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Available — Beta |
 | Peach Ball | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-v1.0) | Available — Beta |
+| Shinovi Versus | [Download V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta |
 | Reflexions | Coming soon | Experimental |
 | Bon Appétit! | Coming soon | Experimental |
 | Ninja Wars | Coming soon | Experimental |
+
 
 Each game requires its own compatible ModLoad version.
 
@@ -47,6 +49,7 @@ O objetivo deste projeto é facilitar a criação, instalação e gerenciamento 
 | Estival Versus | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Disponível — Beta |
 | Burst Re:Newal | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Disponível — Beta |
 | Peach Ball | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-v1.0) | Disponível — Beta |
+| Shinovi Versus | [Baixar V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta |
 | Reflexions | Em breve | Experimental |
 | Bon Appétit! | Em breve | Experimental |
 | Ninja Wars | Em breve | Experimental |
