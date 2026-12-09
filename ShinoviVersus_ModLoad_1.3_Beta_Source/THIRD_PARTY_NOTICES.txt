@@ -1,0 +1,2 @@
+The helper is built with Go. See avisos/GO_LICENSE.txt and avisos/GO_PATENTS.txt.
+No third-party DirectInput DLL is distributed.

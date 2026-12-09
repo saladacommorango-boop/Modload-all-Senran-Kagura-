@@ -1,0 +1,27 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+GetModuleHandleW
+GetModuleFileNameW
+GetSystemDirectoryW
+LoadLibraryW
+GetProcAddress
+VirtualProtect
+GetFullPathNameW
+CompareStringOrdinal
+MultiByteToWideChar
+WideCharToMultiByte
+GetFileAttributesW
+GetFileAttributesA
+CreateFileW
+CreateFileA
+WriteFile
+CloseHandle
+OutputDebugStringA
+GetLastError
+SetLastError
+DisableThreadLibraryCalls
+InitOnceExecuteOnce
+GetACP
+CreateProcessW
+WaitForSingleObject
+GetExitCodeProcess
