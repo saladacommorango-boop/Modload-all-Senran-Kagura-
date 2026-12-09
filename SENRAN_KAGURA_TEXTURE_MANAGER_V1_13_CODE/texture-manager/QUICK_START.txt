@@ -1,0 +1,14 @@
+SENRAN KAGURA - Texture Manager V1.13 Beta
+
+1. Install Python 3.10+ with Tkinter.
+2. Run INSTALL_DEPENDENCIES.bat (Pillow).
+3. Run START.bat. English is the default; click Português to change the UI language.
+Read README.md / README.pt-BR.md for features and limitations.
+
+1. Instale Python 3.10+ com Tkinter.
+2. Execute INSTALL_DEPENDENCIES.bat (Pillow).
+3. Execute START.bat. O idioma inicial é inglês; clique em Português para mudar o idioma.
+Leia README.pt-BR.md para instrucoes e limites.
+
+Export modified files: only changed complete target containers; no ModLoad required for manual installation.
+Exportar arquivos modificados: somente conteineres completos alterados; instalacao manual sem ModLoad.

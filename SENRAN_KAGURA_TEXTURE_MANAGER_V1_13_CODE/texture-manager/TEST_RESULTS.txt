@@ -1,0 +1,12 @@
+V1.13 Beta - Linux/Tk
+PASS: new View mod window (both target modes, no catalog/filter changes, live additions/removals, source clearing, language toggle, close/reopen).
+PASS: direct cross-game mapping UI, manual full-file export UI, public English startup and compact layouts.
+PASS: 5 complete-file export unit tests. No conversion or export engine changes. Full suite not rerun; no Windows or in-game validation.
+
+Previous release results (V1.12):
+V1.12 Beta - Linux/Tk
+55/55 Python unit tests passed (50 previous + 5 complete-file export tests).
+New GUI test: direct full-file export without base, selective empty-target export with original base, originals intact. Passed.
+Additional GUI regression scripts passed: public English startup and PT/EN toggle; compact 800x600 / 1024x600 / 1360x768 layouts; direct cross-game adaptation; ambiguous path choice; extraction.
+Three real resource fixtures (Peach Ball CAT, Reflexions CAT, Bon Appetit MIB): complete output byte-identical to reconstructed ModLoad output; 47 other texture members preserved, original hashes unchanged. Neutral synthetic replacement image.
+Only changed target containers emitted. Failed exports remove incomplete output folders. No Windows or in-game test of V1.12. No change to the conversion engine or ModLoad binaries.

@@ -1,0 +1,9 @@
+Projeto independente, sem afiliacao aos desenvolvedores dos jogos.
+Nomes de jogos indicam somente o fluxo de trabalho pretendido.
+Nenhuma textura, modelo, fonte, mod ou executavel de terceiros incluido.
+Python, Tkinter e Pillow sao dependencias separadas, sob suas licencas.
+https://www.python.org/about/legal/
+https://github.com/python-pillow/Pillow/blob/main/LICENSE
+O codigo nao garante direito de redistribuir recursos de terceiros.
+Leitores CAT/DDS/GXT reutilizados do codigo local Senran Gerenciador (licenca MIT
+incluida); nenhum codigo de CatTextureEditor_v1_5_9 foi utilizado.
