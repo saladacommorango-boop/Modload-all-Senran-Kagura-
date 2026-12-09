@@ -23,7 +23,6 @@ Each game requires its own compatible ModLoad version.
 
 - **Texture Manager — Available:** [Download V1.13 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/texture-manager-v1.13-beta) | [Source code](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/tree/main/SENRAN_KAGURA_TEXTURE_MANAGER_V1_13_CODE/texture-manager)
 - **Text Manager:** In development.
-- **Multilingual Font Editor:** In development.
 
 Texture Manager supports texture extraction, replacement, cross-game adaptation, manual mod export and ModLoad export.
 
@@ -58,7 +57,6 @@ Cada jogo necessita de sua própria versão compatível do ModLoad.
 
 - **Gerenciador de Texturas — Disponível:** [Baixar V1.13 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/texture-manager-v1.13-beta) | [Código-fonte](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/tree/main/SENRAN_KAGURA_TEXTURE_MANAGER_V1_13_CODE/texture-manager)
 - **Gerenciador de Textos:** Em desenvolvimento.
-- **Editor de Fontes Multilíngue:** Em desenvolvimento.
 
 O Gerenciador de Texturas permite extrair, substituir e adaptar texturas entre jogos, além de exportar mods para instalação manual ou via ModLoad.
 
