@@ -21,11 +21,11 @@ Each game requires its own compatible ModLoad version.
 
 ## Modding Tools
 
-- **Texture Manager:** texture extraction, replacement, adaptation between compatible games and mod creation.
-- **Text Manager:** translation, text editing and mod creation.
-- **Multilingual Font Editor:** font editing and glyph generation for additional languages.
+- **Texture Manager — Available:** [Download V1.13 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/texture-manager-v1.13-beta) | [Source code](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/tree/main/SENRAN_KAGURA_TEXTURE_MANAGER_V1_13_CODE/texture-manager)
+- **Text Manager:** In development.
+- **Multilingual Font Editor:** In development.
 
-These tools are currently in development and will be published in this repository when ready.
+Texture Manager supports texture extraction, replacement, cross-game adaptation, manual mod export and ModLoad export.
 
 ## Installation
 
@@ -56,11 +56,11 @@ Cada jogo necessita de sua própria versão compatível do ModLoad.
 
 ## Ferramentas de modding
 
-- **Gerenciador de Texturas:** extração, substituição, adaptação de texturas entre jogos compatíveis e criação de mods.
-- **Gerenciador de Textos:** tradução, edição de textos e criação de mods.
-- **Editor de Fontes Multilíngue:** edição de fontes e geração de glifos para idiomas adicionais.
+- **Gerenciador de Texturas — Disponível:** [Baixar V1.13 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/texture-manager-v1.13-beta) | [Código-fonte](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/tree/main/SENRAN_KAGURA_TEXTURE_MANAGER_V1_13_CODE/texture-manager)
+- **Gerenciador de Textos:** Em desenvolvimento.
+- **Editor de Fontes Multilíngue:** Em desenvolvimento.
 
-Essas ferramentas estão em desenvolvimento e serão publicadas neste repositório quando estiverem prontas.
+O Gerenciador de Texturas permite extrair, substituir e adaptar texturas entre jogos, além de exportar mods para instalação manual ou via ModLoad.
 
 ## Instalação
 
