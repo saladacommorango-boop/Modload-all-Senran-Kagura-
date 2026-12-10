@@ -8,15 +8,15 @@ This project aims to make translations, texture modifications and community mods
 
 ## Downloads
 
-| Game | ModLoad | Status |
-| --- | --- | --- |
-| Estival Versus | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Available — Beta |
-| Burst Re:Newal | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Available — Beta |
-| Peach Ball | [Download V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-v1.0) | Available — Beta |
-| Shinovi Versus | [Download V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta |
-| Reflexions | Coming soon | Experimental |
-| Bon Appétit! | Coming soon | Experimental |
-| Ninja Wars | Coming soon | Experimental |
+| Game | ModLoad | Status | Text Manager | Anti-Aliasing |
+| --- | --- | --- | --- | --- |
+| Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | In development | In development |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | In development | In development |
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | In development |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | Coming soon | — |
+| Reflexions | Coming soon | Experimental | Coming soon | — |
+| Bon Appétit! | Coming soon | Experimental | Coming soon | — |
+| Ninja Wars | Coming soon | Experimental | Coming soon | — |
 
 
 Each game requires its own compatible ModLoad version.
@@ -24,10 +24,6 @@ Each game requires its own compatible ModLoad version.
 ## Modding Tools
 
 - **Texture Manager — Available:** [Download V1.13 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/texture-manager-v1.13-beta) | [Source code](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/tree/main/SENRAN_KAGURA_TEXTURE_MANAGER_V1_13_CODE/texture-manager)
-
-| Peach Ball Text Manager (with automatic glyph generation) | [V1.0 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-text-manager-v1.0-beta) | Available — Beta |
-
-[Peach Ball Text Manager source and documentation](peach-ball-text-manager/README.md)
 
 Texture Manager supports texture extraction, replacement, cross-game adaptation, manual mod export and ModLoad export.
 
@@ -47,25 +43,21 @@ O objetivo deste projeto é facilitar a criação, instalação e gerenciamento 
 
 ## Downloads
 
-| Jogo | ModLoad | Situação |
-| --- | --- | --- |
-| Estival Versus | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/v1.0) | Disponível — Beta |
-| Burst Re:Newal | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/burst-v1) | Disponível — Beta |
-| Peach Ball | [Baixar V1](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-v1.0) | Disponível — Beta |
-| Shinovi Versus | [Baixar V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta |
-| Reflexions | Em breve | Experimental |
-| Bon Appétit! | Em breve | Experimental |
-| Ninja Wars | Em breve | Experimental |
+| Jogo | ModLoad | Situação | Gerenciador de Textos | Anti-serrilhado |
+| --- | --- | --- | --- | --- |
+| Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | Em desenvolvimento | Em desenvolvimento |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | Em desenvolvimento | Em desenvolvimento |
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | Em desenvolvimento |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | Em breve | — |
+| Reflexions | Em breve | Experimental | Em breve | — |
+| Bon Appétit! | Em breve | Experimental | Em breve | — |
+| Ninja Wars | Em breve | Experimental | Em breve | — |
 
 Cada jogo necessita de sua própria versão compatível do ModLoad.
 
 ## Ferramentas de modding
 
 - **Gerenciador de Texturas — Disponível:** [Baixar V1.13 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/texture-manager-v1.13-beta) | [Código-fonte](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/tree/main/SENRAN_KAGURA_TEXTURE_MANAGER_V1_13_CODE/texture-manager)
-
-| Gerenciador de Textos — Peach Ball (com geração automática de glifos) | [V1.0 Beta](https://github.com/saladacommorango-boop/Modload-all-Senran-Kagura-/releases/tag/peach-ball-text-manager-v1.0-beta) | Disponível — Beta |
-
-[Código-fonte e documentação do gerenciador de textos de Peach Ball](peach-ball-text-manager/README.pt-BR.md)
 
 Se a tabela ainda possuir a linha genérica "Text Manager — Coming soon", substitua essa linha pela linha específica acima. Mantenha outras ferramentas ainda em desenvolvimento com o estado correto.
 
