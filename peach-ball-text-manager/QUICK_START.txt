@@ -1,0 +1,11 @@
+PEACH BALL - TEXT MANAGER V1.0 BETA
+
+Windows / Python 3.10+ with Tkinter
+1. INSTALL_DEPENDENCIES.bat
+2. START.bat
+3. Read game files: select the folder containing SKPeachBall.exe.
+4. Choose target language, edit or import CSV, then export.
+
+Portuguese: click Portugues in the application.
+See README.md and README.pt-BR.md.
+Use a clean compatible game installation. No game assets included.

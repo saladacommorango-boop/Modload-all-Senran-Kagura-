@@ -1,0 +1,16 @@
+PEACH BALL TEXT MANAGER V1.0 BETA - VALIDATION
+
+Cleaned publication build, Linux/Python/Tk offline regression tests:
+PASS: 3 text CATs, 11,948 records, 10 original font pairs recognized.
+PASS: 66 language/experimental presets; 19,146 distinct catalog characters.
+PASS: import of real text-only translation, 6,155 changes; 165 missing glyphs generated in 6 EN font pairs; 12 font resources reconstructed.
+PASS: ModLoad import, complete-file ZIP export and conversion back, all 16 tested resources byte-identical (15 real text/font resources and 1 synthetic texture CAT).
+PASS: 301 real texture replacement payloads preserved by hash in re-export; matching originals for all 38 real texture CATs were unavailable.
+PASS: existing saved project opens with text, fonts and texture data.
+PASS: selected CSV export and reimport.
+PASS: EN/PT interface and New project behavior, cancel preserves draft, reset keeps original catalog and settings.
+PASS: original resources unchanged during tests.
+
+Earlier development build: user reported successful in-game multilingual glyph tests (Russian, Polish, Ukrainian, Greek, Turkish, Vietnamese menu samples). This is not exhaustive validation of every character or font context.
+
+The cleaned release itself was not run in Windows or in-game. Full real texture CAT reconstruction remains unverified. No original assets or test translation files are distributed.

@@ -1,0 +1,41 @@
+PEACH BALL TEXT MANAGER - CSV + LOCAL AI / IA LOCAL
+
+PT-BR
+1. Leia os arquivos originais, escolha o idioma e filtre os textos desejados.
+2. Shift+clique = intervalo; Ctrl+clique = alternar linhas; Ctrl+A = todas as
+   linhas visiveis; Esc = limpar selecao. Confira a contagem CSV antes de exportar.
+3. Exporte em lotes pequenos, preferencialmente da mesma categoria e cena.
+4. Passe o CSV para sua IA local. Edite somente translation. Use um leitor CSV
+   real, com UTF-8 (BOM aceito) e separador ponto e virgula. Nao divida linhas
+   ou colunas manualmente: campos podem ter aspas, delimitadores e quebras de linha.
+5. Reimporte o CSV. Campos translation vazios nao sobrescrevem edicoes anteriores.
+   CSV invalido, ID duplicado ou original divergente cancela a importacao inteira.
+6. Revise as frases. A selecao CSV nao altera a selecao de exportacao do mod.
+   Use Ver mod para decidir o que vai no ZIP. Glifos ausentes sao automaticos.
+
+PROMPT SUGERIDO PARA A IA (adaptar idioma e glossario)
+Traduza para [IDIOMA ALVO]. Use jp como fonte primaria quando presente; use en
+como referencia. Preserve a ordem dos registros, nomes proprios, comandos,
+marcadores, variaveis e quebras de linha relevantes. Use category, group e
+context_key para contexto. Altere APENAS a coluna translation. Nao mude o
+cabecalho, resource, id, source_sha256, jp, en ou outros campos. Mantenha o
+separador ponto e virgula e escape aspas segundo CSV. Nao invente registros.
+Devolva somente o CSV completo, sem explicacoes nem cercas Markdown. Se nao
+conseguir traduzir um registro, deixe translation vazio.
+
+ENGLISH
+Filter the records, select ranges with Shift+click or separate rows with
+Ctrl+click, then Export CSV. Ctrl+A selects the visible rows; Esc clears them.
+Use small batches. The CSV has stable resource/id/hash, original JP/EN,
+category and context_key. Only change translation. Preserve the UTF-8 semicolon
+CSV structure, including quotation marks, escaped delimiters and newlines.
+Empty translations are ignored; invalid CSV or changed record identity rolls
+back the import. CSV selection and mod export selection are independent.
+
+Example prompt: Translate to [TARGET LANGUAGE]. Use jp as primary source when
+present and en as reference. Preserve names, placeholders, commands, relevant
+newlines and record order. Use category, group and context_key for context.
+Edit only translation; preserve all other columns and the semicolon delimiter.
+Return the complete valid CSV without Markdown or commentary. Leave translation
+empty when unable to translate a record.
+
