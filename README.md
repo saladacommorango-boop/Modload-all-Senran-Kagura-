@@ -8,16 +8,15 @@ This project aims to make translations, texture modifications and community mods
 
 ## Downloads
 
-| Game | ModLoad | Status | Text Manager | Anti-Aliasing |
+| Game | ModLoad | Status | Text Manager | Graphics |
 | --- | --- | --- | --- | --- |
 | Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | In development | In development |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | In development | In development |
-| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | In development |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | Coming soon | — |
-| Reflexions | Coming soon | Experimental | Coming soon | — |
-| Bon Appétit! | Coming soon | Experimental | Coming soon | — |
-| Ninja Wars | Coming soon | Experimental | Coming soon | — |
-
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028-rc1) |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | Coming soon | Coming soon |
+| Reflexions | Coming soon | Experimental | Coming soon | Coming soon |
+| Bon Appétit! | Coming soon | Experimental | Coming soon | Coming soon |
+| Ninja Wars | Coming soon | Experimental | Coming soon | Coming soon |
 
 Each game requires its own compatible ModLoad version.
 
@@ -43,15 +42,15 @@ O objetivo deste projeto é facilitar a criação, instalação e gerenciamento 
 
 ## Downloads
 
-| Jogo | ModLoad | Situação | Gerenciador de Textos | Anti-serrilhado |
+| Jogo | ModLoad | Situação | Gerenciador de Textos | Melhorias Gráficas |
 | --- | --- | --- | --- | --- |
 | Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | Em desenvolvimento | Em desenvolvimento |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | Em desenvolvimento | Em desenvolvimento |
-| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | Em desenvolvimento |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | Em breve | — |
-| Reflexions | Em breve | Experimental | Em breve | — |
-| Bon Appétit! | Em breve | Experimental | Em breve | — |
-| Ninja Wars | Em breve | Experimental | Em breve | — |
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028-rc1) |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | Em breve | Em breve |
+| Reflexions | Em breve | Experimental | Em breve | Em breve |
+| Bon Appétit! | Em breve | Experimental | Em breve | Em breve |
+| Ninja Wars | Em breve | Experimental | Em breve | Em breve |
 
 Cada jogo necessita de sua própria versão compatível do ModLoad.
 
