@@ -1,0 +1,9 @@
+SKPeachBall.exe SHA256 4285a1c9285a6d2c8ad5dcd8c5e4f8902d2c8e51001402ebc948e359e22c4c9d
+unique pixel shaders 108 sample opcodes {69: 403, 72: 80, 73: 20} comparison shaders 0 sampler declaration modes {0: 137} malformed 0
+SKEstivalVersus.exe SHA256 b717305fff987a9a882286d7d6e5cba5cbbb26cbdb6342fda995abfe00960861
+unique pixel shaders 122 sample opcodes {69: 606, 72: 87, 73: 66} comparison shaders 0 sampler declaration modes {0: 208} malformed 0
+SKBurstReNewal.exe SHA256 d1c0f45c620a9b0b69024e7550554a0e8c742480b5f52b41878ff213d962dcfb
+unique pixel shaders 129 sample opcodes {69: 558, 72: 147, 73: 52} comparison shaders 0 sampler declaration modes {0: 202} malformed 0
+
+Static scan only. No SampleCmp/SampleCmpLevelZero (opcodes 70/71) or comparison sampler declaration was identified in these embedded DXBC pixel shaders. Other shader paths, manual shadow comparisons and generated shaders may exist. Do not globally change ordinary samplers to comparison filters. No shadow filtering/resolution change in V020.
+See Microsoft D3D11_FILTER documentation: https://learn.microsoft.com/windows/win32/api/d3d11/ne-d3d11-d3d11_filter

@@ -1,0 +1,17 @@
+Executable: SKPeachBall.exe 4285a1c9285a6d2c8ad5dcd8c5e4f8902d2c8e51001402ebc948e359e22c4c9d
+bytes=15876 hash=6165F24CD4E6C62B shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[69, 69, 69, 69, 73, 69, 69, 69, 69, 73]
+bytes=10432 hash=66CD288779CB44D0 shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[73, 73]
+bytes=10300 hash=CC01FB9EB75B3649 shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[73, 73]
+bytes=16304 hash=B1648EC20150BF15 shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[69, 69, 69, 69, 73, 69, 69, 69, 69, 73]
+bytes=15620 hash=5A93C43E406C940F shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[69, 69, 69, 69, 73, 69, 69, 69, 69, 73]
+bytes=15712 hash=D2B4851CDE224E61 shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[69, 69, 69, 69, 73, 69, 69, 69, 69, 73]
+bytes=16268 hash=1EFF308EBE05916A shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[69, 69, 69, 69, 73, 69, 69, 69, 69, 73]
+bytes=10528 hash=DC6ACE50D7D3945D shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[73, 73]
+bytes=10224 hash=810164DE459507B0 shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[73, 73]
+bytes=11140 hash=EB921C7B0A361E91 shadowFieldMap=t15 fieldMapSampler=s15 sample_ops=[73, 73]
+PASS 10 exact size/hash entries with reflected field map and sample instruction.
+Observed runtime RG32_FLOAT field-map candidate: 26 PASS_INPUT lines
+t=68907421 PASS_INPUT frame=19177 pass=1 slot=15 view=0x192F4D45DC0 res=0x192F4E174F8 w=4096 h=4096 textureFmt=15 viewFmt=16 dimension=4 samples=1 bind=0x28
+Depth slot 14 is distinct and deliberately excluded.
+Known shader hashes observed in creation log: 10 / 10
+No proof that every material uses the field shadow map, that filtered moments look better, or that GPU can afford this pass.

@@ -1,0 +1,109 @@
+﻿GKARIEL GRAPHICS V028 RC1 (engine V027) — VISUAL COMPARISON GUIDE
+PEACH BALL | What each effect does, expected cost, and how to disable it
+
+BEFORE TESTING
+Default: automatic 2x MSAA, experimental effects off. F4 pauses live visual
+effects; F4 again restores previous choices. Requires [Textures] Anisotropy=0
+because creation-time AF cannot be reversed. F4 is also blocked when the
+native VSM size hook is installed. Other mod hotkeys are suspended
+while comparing. A/B leaves hooks installed and INI unchanged; remove DLL
+for a true total-overhead baseline. ORIGINAL IMAGE means runtime effects
+paused; MOD RESTORED means prior request restored, not confirmed application.
+Compare the same scene and camera, then moving objects. Ignore loading and
+initial allocation/compilation stutters. F8 is diagnostic, not a visual effect.
+
+EFFECT | WHAT TO LOOK FOR | DISABLE OR REDUCE
+MSAA: smoother geometric silhouettes, character and table edges. Protected
+replay of eligible geometry; not full-engine native MSAA. Medium/high expected
+cost: draw replay, multisampled buffers, resolve. If slow, F5 cycles supported
+2x/4x/8x; F9 toggles. Persist [Diagnostic] SceneSamples=2/4/8, 0 off.
+If flicker or wrong dark patches, compare F9 and disable A2C. Selective AF/LOD
+also require the active eligible MSAA pass, so F9 is not an isolated A2C test.
+FXAA: spatial image-wide AA, low expected cost. May soften text or fine detail.
+[PostAA] Mode=0 off, 1 FXAA. F7 cycles modes 0..4.
+SMAA: detects/combines edges in final image, three passes; low/medium expected
+cost. Requires auxiliary files. SMAAQuality=0 Low/1 Medium/2 High/3 Ultra.
+If too soft or slow, reduce preset, Mode=1, or Mode=0 for MSAA only.
+Temporal: Mode=3 FXAA+history; 4 SMAA+history. Can reduce moving shimmer,
+but ghosting or trails remain possible. No motion vectors/jitter, not full TAA.
+Higher cost than corresponding spatial filter. Switch 3->1 or 4->2 to remove
+only temporal accumulation. Mode=0 removes all post-AA.
+Selective AF: clearer oblique surfaces, e.g. floor. [Textures] MaterialAF=
+0/2/4/8/16. Only eligible shaders, existing mip chains and guarded pass.
+No higher texture resolution. CPU and GPU cost depend on eligible draws.
+If slow or wrong material appearance, reduce to 8/4 or 0. Anisotropy=0 keeps
+original samplers; old creation-time AF 2/4/8/16 is less selective, requires
+restart and cannot be reversed by F4. Do not combine without a reason.
+Mip unlock: MaterialUnlockLOD=1 allows available mipmaps if eligible sampler
+was locked at zero; requires MaterialAF. May reduce shimmer or soften distant
+texture. Set 0 if unwanted. Does not generate missing mipmaps.
+Texture LOD: MaterialDetail=0..50 lowers bias by 0..0.50, favors detail;
+requires MaterialAF and open LOD range. 25 means -0.25 adjustment. Can increase
+shimmer/bandwidth. Set 0 if distant patterns flicker. Not model LOD/HD textures.
+Alpha-to-Coverage: [Geometry] AlphaToCoverage=1, only candidate cutout shaders
+in private MSAA replay. Can soften hair-like edges, not guaranteed for hair.
+If stipple, holes, strange transparency, set 0 first. Scene-dependent cost.
+Clarity: [Clarity] Enabled=1, Sharpness=0..40; 10 gentle, 15 moderate.
+Five taps, local contrast, not HD textures. May exaggerate noise/edges/UI.
+F6 toggle if Sharpness>0; Enabled=0 or Sharpness=0 off. Low expected cost.
+Cache/resume: KeepCacheOnSkip, CacheShaders, ResumeAfterResize/Capture reduce
+rebuilds or restore requests, not visual effects. Overlay Enabled=0 hides HUD.
+PerformanceTrace logs Present intervals, not GPU utilization. Disable debug
+options in normal use. Keep TraceFrames/TraceBindings/RecoverHooks enabled.
+
+Native VSM size: [Shadows] VSMResolution=5120/6144/8192 is an experimental
+engine size request, not a shadow filter. Look at projected shadow edges;
+may improve definition or introduce acne, jaggies or missing/misaligned
+shadows. High potential memory cost. Compare profiles 4 and 6 after restart.
+VSMResolution=0 + restart reverts. F4 cannot undo native allocations.
+See SOMBRAS_VSM.txt.
+
+VSM field shadow filtering (V027): VSMFilter=1 mild 5-tap, 2 stronger 9-tap.
+Smooths an eligible field map rather than the final picture. Check projected
+shadow edges and transitions on surfaces. Light bleeding, washed-out or
+blurred shadows, uneven materials or reduced FPS mean disable the setting.
+Adds a 128 MiB private map and one 4096-square pass per eligible frame.
+Compare profiles 4 and 8 with VSMResolution=0. VSMFilter=0 + restart reverts.
+F4/F9 suspend it together with live MSAA. See FILTRAGEM_SOMBRAS.txt.
+
+EXPERIMENTAL GEOMETRY SUPERSAMPLING
+RenderScale=125/150/200 in [Geometry] renders an eligible private MSAA pass
+at more real pixels and area-downsamples its guarded color. Check fine lines,
+character edges, ball, table and clothing. The guard may reject differences.
+Other passes, game depth, auxiliary MRTs, UI and shadows stay native. High
+GPU/memory and CPU replay cost; inconsistent edges/cutouts/shimmer possible.
+Use RenderScale=100 and restart to disable only scale. Compare profile 7
+against profile 2. F4 suspends runtime effects, F9 suspends MSAA and SSAA;
+F5 changes samples, not scale. Check RENDER_SCALE_COMMIT/FALLBACK in log.
+
+INTEGRATED TEST ORDER
+Start profile 4 (8x MSAA + clarity 15). Compare F4, then F5/F6/F7. Observe
+stationary and moving objects, ball, table edges, floor and clothing. Let FPS
+settle; compare 30–60 seconds. Only then try profile 5 with SMAA Ultra and
+experimental AF/LOD/A2C. Change one INI setting at a time after closing game,
+with backups. For slow performance, disable VSMFilter, set RenderScale=100, remove temporal, reduce MSAA, lower SMAA
+preset, remove clarity, reduce/disable AF if necessary. For visual artifacts,
+remove the responsible effect above. 60 FPS is a goal, not a V027 benchmark.
+
+NOT IMPLEMENTED
+Other shadow paths, full-engine internal render scaling, model LOD.
+Experimental native VSM resolution request is available separately.
+Existing large buffers and static shader analysis do not prove safe overrides.
+Optional driver DSR documented separately; the DLL does not enable it.
+V017–V027 still require integrated Windows/GPU validation. CPU mock tests
+cannot verify real HLSL compilation, appearance, or GPU performance.
+
+MODEL LOD — investigation, not an active effect
+A real override could retain detailed meshes at distance but increase geometry,
+draw, skinning and memory costs. V026 only captures draw metadata; no visual gain.
+ModelTrace=0 disables the additional capture. 1 is not a quality setting.
+
+V028 RC1 — TESTE INTEGRADO / INTEGRATED TEST
+Perfil 9 / Profile 9: 8x + 125% + SMAA Ultra + AF/LOD/A2C + clarity 15 + VSMFilter=1.
+Perfil H / Profile H: same settings, VSMResolution=5120 instead of VSMFilter.
+O perfil 2 continua padrão / Profile 2 remains the default.
+Engine V027 unchanged; 46 INI settings. Temporal modes available via F7.
+Leia TESTE_FINAL_PTBR.txt / Read FINAL_TEST_EN.txt before testing.
+Feche o jogo e execute SALVAR_TESTE.cmd antes de reabrir; o log é sobrescrito.
+Close the game and run SALVAR_TESTE.cmd before relaunch; the log is overwritten.
+SMAA dependencies not bundled; optional installer still required if missing.

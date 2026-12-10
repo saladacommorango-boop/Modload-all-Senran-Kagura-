@@ -1,0 +1,144 @@
+﻿GKARIEL GRAPHICS ENHANCER — PEACH BALL
+V028 RC1 (engine V027) — Candidata de teste / Integrated test candidate
+
+INSTALAÇÃO / INSTALLATION
+1. Feche o jogo. Faça backup de qualquer d3d11.dll e GkarielGraphics.ini existentes.
+   Close the game. Back up any existing d3d11.dll and GkarielGraphics.ini.
+2. Extraia o ZIP ao lado de SKPeachBall.exe. Não substitua dinput8.dll ou arquivos da tradução.
+   Extract next to SKPeachBall.exe. Do not replace dinput8.dll or translation files.
+3. Abra o jogo. O padrão é MSAA 2x automático, sem nitidez e sem pós-AA.
+   Start the game. Default: automatic 2x MSAA, no sharpening or post-AA.
+4. Para trocar a qualidade, feche o jogo e abra ESCOLHER_QUALIDADE.cmd.
+   To change quality, close the game and run ESCOLHER_QUALIDADE.cmd.
+   O seletor salva cada INI anterior como GkarielGraphics.ini.backup.N.
+   The selector saves each prior INI as GkarielGraphics.ini.backup.N.
+   Não precisa editar o INI. / No manual INI editing needed.
+
+PERFIS / PROFILES
+1 — Muito leve / Very light: FXAA, MSAA desligado.
+2 — Leve / Light: MSAA 2x (padrão/default).
+3 — Equilibrado / Balanced: MSAA 4x, nitidez/sharpness 10.
+4 — Qualidade / Quality: MSAA 8x, nitidez/sharpness 15.
+5 — Máximo experimental / Experimental maximum: MSAA 8x + SMAA Ultra,
+    nitidez/sharpness 15, AF 16x seletivo, desbloqueio de LOD, detalhe 25, A2C.
+6 — Sombras HD experimental / Experimental HD VSM: profile 4 + VSM 5120.
+    Restart required; F4 blocked if native hook is installed.
+7 — SSAA geometria experimental / Experimental geometry SSAA: 150% + MSAA 2x.
+    Compare com perfil 2 / Compare with profile 2; performance trace enabled.
+8 — Sombras suaves experimental / Experimental soft VSM: profile 4 + VSMFilter=1.
+    4096 original, MSAA ao vivo / live MSAA required; +128 MiB private.
+9 — Teste integrado / Integrated test: profile 5 + SSAA 125% + VSMFilter=1.
+H — Teste integrado HD / Integrated HD: same as 9, VSMResolution=5120, filter off.
+06_DIAGNOSTICO.ini: somente para desenvolvimento; pode gerar muitos arquivos.
+Diagnostic profile: development only; can generate many files.
+
+SMAA: exige os três arquivos auxiliares. Execute INSTALAR_SMAA.cmd se ainda
+não instalou. O script opcional baixa os arquivos originais de iryoku/smaa
+(MIT); a DLL não se conecta à Internet. Sem esses arquivos, o modo 2 ou 4 falha
+com segurança; MSAA, FXAA e nitidez continuam independentes.
+SMAA requires three auxiliary files. Run INSTALAR_SMAA.cmd if not installed.
+The optional script downloads original iryoku/smaa files (MIT); the DLL
+never connects to the internet. Modes 2 and 4 fail safely if files are absent.
+
+F4 — comparação A/B / original-vs-mod comparison (Anisotropy=0; VSMResolution=0 recommended)
+     F4 novamente restaura os efeitos anteriores. / Press F4 again to restore.
+F5 — alternar MSAA 2x/4x/8x suportados / cycle supported MSAA levels
+     Mantém OFF se desligado. / Keeps MSAA off if disabled by F9.
+     Não disponível com SceneSamples=0. / Unavailable with SceneSamples=0.
+F6 — nitidez / sharpening (toggle)
+F7 — OFF → FXAA → SMAA → FXAA temporal → SMAA temporal → OFF
+F8 — diagnóstico / capture (up to 4 per session; may cause a short pause)
+F9 — MSAA (toggle); unavailable with SceneSamples=0.
+
+CONFIGURACOES_PTBR.txt — manual completo dos 46 ajustes e limites.
+SETTINGS_EN.txt — full manual of the 46 settings and limits.
+
+DESINSTALAÇÃO / UNINSTALL
+Feche o jogo. Remova APENAS a d3d11.dll e os arquivos deste mod; restaure os
+backups anteriores, se existirem. Preserve o EXE, dinput8.dll e a tradução.
+Close the game. Remove ONLY this mod's d3d11.dll and files; restore your
+previous backups if applicable. Preserve the EXE, dinput8.dll and translation.
+
+V021 — TEMPORAL ADAPTATIVO / ADAPTIVE TEMPORAL
+Mode=3: FXAA + histórico adaptativo. Mode=4: SMAA + histórico adaptativo.
+O modo 4 exige arquivos SMAA e tem custo adicional. Ambos experimentais;
+sem vetores de movimento ou jitter, ainda podem produzir rastros.
+Histórico descartado durante/depois de captura, pausas >100 ms e mudanças
+na aplicação real do MSAA. O perfil máximo continua em SMAA sem temporal.
+Mode 3: FXAA + adaptive history; mode 4: SMAA + adaptive history. Both
+experimental, without motion vectors/jitter; ghosting remains possible.
+History rejected during/after capture, gaps >100 ms and MSAA apply changes.
+The maximum profile still defaults to SMAA without temporal accumulation.
+
+V022 — QUALIDADE AO VIVO / LIVE QUALITY
+F5 altera apenas a sessão; feche o jogo e use o seletor para salvar perfil.
+O cache de shaders evita recompilar os mesmos filtros após o primeiro uso.
+F5 changes the session only. Close the game and use the selector for a
+persistent profile. The shader cache reuses previously compiled filters.
+No full-size AA resources are kept when post-AA is off.
+
+RESOLUCAO / RESOLUTION
+Veja RESOLUCAO_SUPERSAMPLING.txt para DSR opcional e auditoria do executável.
+See RESOLUCAO_SUPERSAMPLING.txt for optional DSR and executable audit.
+V025 implements experimental supersampling of eligible private geometry only.
+RenderScale=100 (default), 125, 150 or 200; see RESOLUCAO_SUPERSAMPLING.txt.
+
+STATUS
+V017–V027 ainda não validadas no jogo. Seletor CMD não executado no Windows.
+MSAA usa replay protegido de geometria elegível, não MSAA nativo em todo o
+motor. Sombras VSM têm ajuste de tamanho ou filtragem seletiva experimental.
+Model LOD e resolução de todos os passes do motor não foram alterados.
+SSAA privado opcional: somente cor protegida de um passe elegível.
+V017–V027 have not been tested in-game; CMD selector not run on Windows.
+Protected MSAA geometry replay is not full-engine native MSAA.
+Optional VSM resolution request and guarded private geometry SSAA. No
+full-engine resolution change or model LOD modification. Optional selective
+field-shadow filtering, not all shadow paths.
+See technical/VALIDACAO_V027.txt for technical evidence.
+
+GUIA_VISUAL_PTBR.txt / VISUAL_GUIDE_EN.txt: efeitos, custo relativo,
+artefatos possíveis e opções para desligar / effects, expected cost,
+potential artifacts and individual disable settings.
+V023: A/B pauses live MSAA, its selective AF/LOD/A2C, field-shadow filtering, post-AA and clarity.
+Does not unload hooks. Other mod hotkeys wait until comparison ends.
+
+V024: VSMResolution=0 by default. Optional exact-build native shadow request
+5120/6144/8192. See SOMBRAS_VSM.txt. Restart to revert.
+
+V025: RenderScale=100 disables only supersampling. F4 and F9 also suspend
+the private scaled pass. F8 captures remain at native size. F5 changes MSAA,
+not the configured scale. A rejected scale falls back to 100 until a new
+preview session (or resize), with a reason in GkarielGraphics.log.
+
+V026 — INVESTIGAÇÃO DE MODEL LOD / MODEL LOD INVESTIGATION
+ModelTrace=1 em [Geometry] registra apenas metadados dos desenhos diretos
+observados na captura F8. Padrão 0; opção avançada apenas, fora do seletor.
+Não altera malhas, não aumenta polígonos, não cria LOD inexistente.
+The optional trace records direct-draw geometry metadata during F8. No mesh
+override, no increase in polygon count. See MODEL_LOD.txt and technical/AUDITORIA_MODEL_LOD.txt.
+
+V027 — FILTRAGEM DO MAPA VSM / FIELD SHADOW FILTER
+[Shadows] VSMFilter=0 (default), 1 mild / suave, 2 stronger / mais suave.
+Convolução positiva de 5 ou 9 amostras nos dois canais de um mapa VSM
+original de 4096x4096, cópia privada, somente shaders e draws elegíveis.
+No changes to the game shadow depth map. One filtered copy per eligible
+live MSAA frame; +128 MiB before driver overhead. Requires VSMResolution=0.
+F4/F9 suspend the filter along with live MSAA; not active in F8 diagnostics.
+Compare profiles 4 and 8. VSMFilter=0 + restart removes the filter.
+See FILTRAGEM_SOMBRAS.txt, technical/AUDITORIA_VSM_FILTER_V027.txt for risks/evidence.
+Model LOD remains unchanged; no extra model testing is required.
+
+V028 RC1 — TESTE INTEGRADO / INTEGRATED TEST
+Perfil 9 / Profile 9: 8x + 125% + SMAA Ultra + AF/LOD/A2C + clarity 15 + VSMFilter=1.
+Perfil H / Profile H: same settings, VSMResolution=5120 instead of VSMFilter.
+O perfil 2 continua padrão / Profile 2 remains the default.
+Engine V027 unchanged; 46 INI settings. Temporal modes available via F7.
+Leia TESTE_FINAL_PTBR.txt / Read FINAL_TEST_EN.txt before testing.
+Feche o jogo e execute SALVAR_TESTE.cmd antes de reabrir; o log é sobrescrito.
+Close the game and run SALVAR_TESTE.cmd before relaunch; the log is overwritten.
+SMAA dependencies not bundled; optional installer still required if missing.
+
+DISTRIBUIÇÃO / DISTRIBUTION
+Os TXT ficam fora da pasta do jogo; o ZIP de instalação contém apenas os arquivos de execução e os scripts opcionais.
+Keep this documentation outside the game folder. The installation ZIP contains only runtime files and optional scripts.
+O código-fonte está em games/peach-ball/src no repositório. / Source is in games/peach-ball/src in the repository.

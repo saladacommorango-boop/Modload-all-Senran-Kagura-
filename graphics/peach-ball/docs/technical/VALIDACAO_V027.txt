@@ -1,0 +1,25 @@
+V027 PB17 - VALIDATION / SELECTIVE VSM FIELD FILTER
+Windows x64 DLL SHA256: d12d42ecdcfde9d84e7631171a506faaac5df054a98c986ff632f61b8de9ecfa
+230 CPU mock scenarios passed with ASan/UBSan (212 previous + 18 V027),
+5 synthetic model-report tests, previous mathematical references, and the
+new 5000 deterministic valid-moment checks plus edge/clamp/constant checks.
+The suite ran in chunks. A new state name initially collided with a local
+V016 mock variable; renamed the new cache identifier and retested the
+failed group. Earlier passed groups differ only by that identifier rename.
+New tests cover whitelist/limits, both filters, original binding restoration,
+cache and changed-map handling, wrong tags/format/size, native size conflict,
+comparison/capture/unsafe/no-scene gates, allocation/compiler/command-list
+failure and binding rejection, reference cleanup. Mock compiler and COM,
+not real HLSL or Windows execution.
+Static audit: 10 exact PS size/hash entries with RDEF shadowFieldMap=t15,
+fieldMapSampler=s15, shadowMap=t14 and direct sampling instructions; all
+10 hashes appeared in the V016 creation log. 26 PASS_INPUT lines reported
+RG32_FLOAT 4096-square candidate at t15; depth t14 deliberately untouched.
+Runtime filter is experimental and covers only eligible live MSAA draws,
+not all shadow paths. Memory estimate 128 MiB, plus driver overhead. No
+native VSM enlargement combined with filtering. No Model LOD override.
+10 current INIs parsed, same 46 keys, default identical to light profile;
+all ModelTrace=0. Profiles 4/8 differ only VSMFilter. Selector routing and
+files checked statically; CMD not run on Windows. Previous model profile
+archived. All graphics added since V017 still require integrated in-game
+testing. No original EXE modified/distributed. See RESULTADO_TESTES.txt.

@@ -1,0 +1,85 @@
+﻿V025 — SSAA DE GEOMETRIA / PRIVATE GEOMETRY SUPERSAMPLING
+
+[Geometry] RenderScale=100 (padrão/default). Experimental: 125, 150, 200.
+Perfil 7 / Profile 7: 150% + MSAA 2x. Compare com / compare against profile 2.
+
+1440x900 original:
+100% = 1440x900 (1.00x pixels)
+125% = 1800x1125 (1.56x pixels)
+150% = 2160x1350 (2.25x pixels)
+200% = 2880x1800 (4.00x pixels)
+Escala linear; não é multiplicador direto de FPS. Dimensões arredondadas.
+
+O replay protegido cria MRTs e profundidade privados maiores, ajusta e
+restaura viewport/scissor, renderiza DrawIndexed novamente e resolve MSAA.
+A redução faz média ponderada por área e o guard só aplica mudanças de cor
+compatíveis com bordas locais, preservando alfa original. Somente o primeiro
+passe elegível de 1/2 alvos; não muda janela, backbuffer, EXE, interface,
+profundidade ou MRTs originais. Outros passes continuam na resolução nativa.
+SSAA real nesse replay, não supersampling de todo o motor. Shaders com
+SV_Position lido ou estado raster incompatível são rejeitados. A assinatura
+não comprova ausência de outras dependências de resolução. A proteção pode
+limitar o ganho. F8 continua diagnóstico nativo. F4/F9 suspendem o replay.
+
+Máximo 4096 por dimensão e orçamento nominal de 384 MiB para os buffers
+privados (cores MSAA + profundidade + resolve maior + cópia nativa). Não é
+limite total de VRAM, ignora overhead e outros recursos. Em 1440x900 e MRT2:
+150%+2x ~83 MiB; 150%+8x ~283 MiB; 200%+4x ~262 MiB;
+200%+8x ~499 MiB -> volta a 100%. Com sombras HD, o consumo total aumenta.
+Se falhar dimensão, alocação, shader/viewport ou resolve, volta a 100 até nova
+sessão de preview. Veja RENDER_SCALE_FALLBACK e RENDER_SCALE_COMMIT no log.
+Não force 200%+8x. Se ficar pesado, ou houver contornos/recortes incorretos,
+RenderScale=100 e reinicie. F5 altera só MSAA; F9 pode tentar nova sessão.
+
+ENGLISH
+Private eligible geometry replay at 125/150/200% linear dimensions, real
+larger multisampled color/depth surfaces, restored viewport/scissor and
+area-weighted reduction to guarded native color. No full-engine SSAA, no
+window/backbuffer/EXE/UI change; original depth and auxiliary MRTs untouched.
+4096 per dimension and nominal 384 MiB private-surface budget; not total VRAM.
+Unsupported state or allocation/resolve failure falls back to native scale.
+RenderScale=100 + restart disables scaling. Profile 7: 150% + 2x MSAA.
+F4/F9 suspend runtime replay; F8 stays native. Not validated in Windows.
+
+V021 — RESOLUCAO REAL / REAL RENDER RESOLUTION
+
+A análise estática do SKPeachBall.exe fornecido encontrou uma tabela com
+10 tamanhos. O leitor de config.ini limita screen_size a 0–7 e a variável
+inicial de índice máximo é 7. A tabela tem 1920x1080 no índice 7,
+2560x1440 no índice 8 e 3840x2160 no índice 9. Não alteramos esses limites:
+outras rotinas do jogo podem esperar apenas oito opções. Isso também não
+é uma lista exaustiva de todos os modos (1440x900 apareceu nos logs reais).
+Consulte technical/AUDITORIA_RESOLUCAO.txt; ../src/audit_resolution.py é somente leitura.
+
+Alternativa opcional: NVIDIA DSR clássico. Em drivers/GPUs que disponibilizem
+DSR, no Painel de Controle NVIDIA > Gerenciar configurações 3D > Fatores DSR,
+marque um fator moderado (ex.: 1.50x ou 1.78x se disponível), aplique e escolha
+uma resolução superior efetivamente disponível no jogo. Use tela cheia
+quando necessário. Se o jogo não oferecer a resolução, não force o INI.
+DSR renderiza acima da resolução do monitor e reduz a imagem pelo driver;
+o mod NÃO ativa DSR. O SSAA privado da V025 é distinto do DSR.
+Não confunda DSR com DLDSR, que requer GPU RTX.
+Para GTX 1050 Ti: comece com 2x/4x MSAA se elevar a resolução; aumente depois
+se houver margem. 1920x1080 tem 1,6x os pixels de 1440x900; 2560x1440 tem
+2,84x e 3840x2160 6,4x. Não são multiplicadores diretos de FPS/VRAM.
+Retorne à resolução anterior e desative os fatores DSR se houver problema.
+Nenhum teste DSR in-game foi feito; compatibilidade depende do driver, modo
+de tela e escolhas do jogo. Não inclui desbloqueio de resolução.
+
+ENGLISH
+Static audit: a table contains 10 sizes, but the observed config reader
+clamps screen_size to 0–7. Maximum-index default is 7 (1920x1080 in this
+table); indices 8/9 contain 1440p/4K and are not unlocked. This is not an
+exhaustive display-mode list: the V016 log also shows 1440x900.
+Optional: if your NVIDIA driver exposes classic DSR, enable a moderate
+DSR factor under Manage 3D settings and select a higher resolution actually
+listed by the game. Use fullscreen if needed. Do not force unavailable
+sizes in config.ini. Start with lower MSAA when increasing resolution;
+return to original resolution and disable DSR factors if necessary.
+No DSR runtime validation; no EXE modifications, no driver automation and
+no full-engine internal render scaling. V025 private replay is distinct.
+DLDSR requires RTX.
+
+Reference: NVIDIA DSR explanation
+https://www.nvidia.com/en-us/geforce/news/dying-light-graphics-and-performance-guide/
+https://www.nvidia.com/en-us/geforce/news/god-of-war-game-ready-driver/

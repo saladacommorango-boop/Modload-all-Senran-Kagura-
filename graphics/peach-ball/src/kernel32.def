@@ -1,0 +1,22 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+GetSystemDirectoryW
+GetModuleFileNameW
+LoadLibraryW
+GetProcAddress
+DisableThreadLibraryCalls
+InitOnceExecuteOnce
+AcquireSRWLockExclusive
+ReleaseSRWLockExclusive
+AcquireSRWLockShared
+ReleaseSRWLockShared
+VirtualProtect
+CreateFileW
+WriteFile
+CloseHandle
+GetCurrentProcessId
+GetTickCount
+GetPrivateProfileIntW
+GetModuleHandleExW
+ReadFile
+GetModuleHandleW

@@ -1,0 +1,55 @@
+Peach Ball supplied executable; SHA-256: 4285a1c9285a6d2c8ad5dcd8c5e4f8902d2c8e51001402ebc948e359e22c4c9d
+Size: 5171200 bytes
+ASCII / UTF-16LE printable sequences: 56116 / 20
+ASCII LOD keyword matches (including potential unrelated strings): 0
+UTF-16LE LOD keyword matches (including potential unrelated strings): 0
+RTTI-style printable names: 617
+Relevant RTTI-style names (name presence only):
+  0x488F28: .?AVCRenderDevice@Tamlib@@
+  0x488F58: .?AVCImmediateRenderDevice@Tamlib@@
+  0x489350: .?AVCAdvChara@@
+  0x489370: .?AVCRoleAdvChara@@
+  0x489908: .?AVCRoomTopScene@@
+  0x489930: .?AVCRoomDioramaMenuScene@@
+  0x489960: .?AVCRoomDioramaPersonalScene@@
+  0x489990: .?AVCRoomDioramaSceneBase@@
+  0x4899C0: .?AVCRoomSceneBase@@
+  0x4899E8: .?AVCRoomDressupScene@@
+  0x489A38: .?AVCRoomDioramaFieldScene@@
+  0x489DE8: .?AVfxModelDx11@Fx@@
+  0x489E10: .?AVfxModel@Fx@@
+  0x489E90: .?AVfxModelBase@Fx@@
+  0x489F50: .?AVCLensFlareRender@@
+  0x489F78: .?AVCShadowRender@@
+  0x489FA0: .?AVCVariantShadowRender@@
+  0x48AF48: .?AVCPhysicsObjectBehavior@@
+  0x48B010: .?AVCPinballCharacter@@
+  0x48B038: .?AVCRoomCharacter@@
+  0x48B080: .?AVCPinCharaCollision@@
+  0x48B2B8: .?AVCGameActionScene@@
+  0x48B2E0: .?AVCEndingActionScene@@
+  0x48B310: .?AVCEndingGameScene@@
+  0x48B338: .?AVCEndingSceneBase@@
+  0x48B360: .?AVCEndingIllustScene@@
+  0x48B458: .?AVTActionScene@@
+  0x48BC10: .?AVCRoomViewerScene@@
+  0x48BC38: .?AVCRoomDioramaFieldAccScene@@
+  0x48C098: .?AVCTopSceneCamera@@
+  0x48C148: .?AVCDioramaSceneCamera@@
+  0x48C7A8: .?AVCShopChara@@
+  0x48C9C0: .?AVCMenuCharacter@@
+  0x48DB48: .?AVDataroomCharaIconUI@@
+  0x48DCB0: .?AVCCharaSilhouette@@
+  0x48DD58: .?AVGameModeChara@@
+  0x48E5E8: .?AVCDeferredRenderDevice@Tamlib@@
+  0x48EBC8: .?AVCColorDepthRenderTarget@Tamlib@@
+  0x48EC00: .?AVCDepthRenderTarget@Tamlib@@
+  0x48EC30: .?AVCRenderTarget@Tamlib@@
+  0x48EC60: .?AVCColorRenderTarget@Tamlib@@
+  0x48F178: .?AVfxRenderBase@Fx@@
+  0x48F1A0: .?AVfxRenderDx11@Fx@@
+
+Conclusion: no confirmed native model-LOD control, distance threshold,
+or mapping between high/low mesh variants identified by this inventory.
+Model assets are not supplied. RTTI/name absence does not rule out stripped
+or data-driven LOD. No native model selection hook or EXE patch is justified.

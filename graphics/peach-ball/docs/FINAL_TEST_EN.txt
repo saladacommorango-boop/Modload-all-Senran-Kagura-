@@ -1,0 +1,75 @@
+﻿GKARIEL GRAPHICS ENHANCER — V028 RC1 / PEACH BALL
+INTEGRATED FINAL TEST | Unchanged V027 rendering DLL
+
+Close the game and back up any existing d3d11.dll and GkarielGraphics.ini.
+Extract next to SKPeachBall.exe. Do not replace dinput8.dll, ASI loaders,
+translation files, saves or the EXE. The package does not include the game.
+Install SMAA once using INSTALAR_SMAA.cmd if the three auxiliary files are
+missing. The optional installer needs internet; the DLL does not. Modes 2/4
+need GkarielSMAA.hlsl, GkarielSMAA_Area.bin (179200 bytes) and
+GkarielSMAA_Search.bin (1024 bytes). Use FXAA or Mode=0 if unavailable.
+
+Run ESCOLHER_QUALIDADE.cmd, select 9 and confirm. The old INI is backed up.
+The shipped default is still profile 2: automatic 2x MSAA, original shadows.
+Profile 9 requests 8x MSAA, private geometry SSAA 125%, SMAA Ultra, clarity 15,
+selective AF16x, mip unlock, detail 25, A2C and VSMFilter=1. Temporal mode is
+available on F7 but starts off. VSMResolution=0 and Anisotropy=0 allow F4.
+PerformanceTrace=1. No shader dump or model tracing.
+
+Play a representative table at 1440x900 or your usual resolution. Examine
+ball motion, silhouettes, cloth detail, the table and projected shadows.
+1. F4 switches to runtime original-image comparison, then restores effects.
+2. F5 cycles supported MSAA levels; F6 toggles clarity. F7 cycles OFF, FXAA,
+   SMAA, FXAA+temporal, SMAA+temporal. Profile 9 starts at 2 (SMAA). Temporal
+   modes may ghost and are not full TAA. F9 toggles the protected MSAA pass
+   and dependent SSAA, material AF/LOD, A2C and VSM filter.
+3. Change to another supported resolution and back; inspect MSAA resumption.
+   F8 is optional native-scale replay capture, not a final SSAA screenshot.
+   Do not benchmark during load, F8 or initial allocations/compilation.
+4. Close the game. Run SALVAR_TESTE.cmd BEFORE reopening/changing profile.
+   It saves only the current log and INI into Teste_Gkariel_*.zip. Send the
+   ZIP and describe visual artifacts, FPS and any live hotkey changes.
+   The INI does not record live selections. If the collector fails, copy
+   GkarielGraphics.log and GkarielGraphics.ini manually. The log is reset
+   on each game launch.
+
+Optional HD comparison: save the first log, close the game and select H.
+H has the same settings as 9, except VSMResolution=5120 and VSMFilter=0.
+These shadow modes cannot be combined. Native HD needs the exact audited
+EXE and allocation check; F4 is blocked when the native hook is installed.
+Compare after restart with profile 9 or native VSMResolution=0. Save logs
+separately. Profiles 6/7/8 isolate HD shadows, SSAA and VSM filter.
+
+TROUBLESHOOTING (restart after INI edits; change one setting at a time)
+Low FPS: VSMFilter=0, RenderScale=100, then SceneSamples=4/2, SMAAQuality=2.
+Light bleeding or washed shadows: VSMFilter=0.
+Displaced/missing shadows: VSMResolution=0 and restart.
+Cutout/edge defects: RenderScale=100, then AlphaToCoverage=0.
+Dotted hair: AlphaToCoverage=0.
+Shimmering textures: MaterialDetail=0, then MaterialAF=0.
+Overly soft textures: MaterialUnlockLOD=0; compare MaterialAF=0.
+Material artifacts: MaterialAF=0; keep Anisotropy=0.
+Blur: Mode=0 or SMAA instead of FXAA. Ghosting: 4->2 or 3->1.
+Excess sharpness: F6 or [Clarity] Enabled=0 / Sharpness=0.
+Persistent issue: select profile 2, or disable MSAA with F9/SceneSamples=0.
+To compare without proxy overhead, close game and remove only the Gkariel DLL;
+restore your original proxy if present. See SETTINGS_EN.txt for all limits.
+
+LOG MARKERS
+PREVIEW_RESOLVE_ISSUED / PREVIEW_STATUS = protected resolve submission/counts.
+RENDER_SCALE_COMMIT scale=125 = scaled private resolve; scale=100 or
+RENDER_SCALE_FALLBACK = native fallback. POSTAA_READY/APPLIED and SHARP_APPLIED
+are submission markers. MATERIAL_AF_APPLIED and CUTOUT_A2C_REPLAY indicate
+eligible replacements. VSM_FILTER_ISSUED/BOUND indicate private field map
+filter/binding; SHADOW_VSM_REQUEST is only a request to the engine.
+PERF_PRESENT measures present intervals, not GPU utilization. Missing markers
+can indicate no eligible draws or fallback. None prove visual correctness.
+
+LIMITS
+At 1440x900, 125% / 8x / MRT2 costs about 198 MiB estimated private scale
+memory, plus about 128 MiB for the VSM field copy. Total estimate ~326 MiB
+excludes game, post-AA, clarity, driver and other buffers. The 384 MiB cap
+applies to private scale allocation, not total VRAM. Higher resolutions may
+fall back. 150%/200% remain optional; do not blindly maximize all settings.
+No model LOD override; ModelTrace=0. This is a test candidate, not Windows-
+validated release. See VISUAL_GUIDE_EN.txt and SETTINGS_EN.txt.

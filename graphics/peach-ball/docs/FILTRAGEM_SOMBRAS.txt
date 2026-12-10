@@ -1,0 +1,85 @@
+﻿GKARIEL GRAPHICS V027 PB17 - VSM FIELD SHADOW FILTER / SOMBRAS SUAVES
+
+O QUE FAZ
+O mod identifica o mapa shadowFieldMap no slot 15 dos dez pixel shaders
+originais auditados e confere a textura real em uso: 4096x4096, RG32_FLOAT
+(view 16, recurso typeless 15), mip único, sem MSAA, render target + SRV.
+O mapa de profundidade no slot 14 fica intacto. O nome e os formatos foram
+cruzados com os shaders do SKPeachBall.exe e o log real da V016.
+O VSM usa dois momentos de profundidade que podem ser filtrados linearmente;
+a nova técnica convolui os dois canais de uma cópia privada. Não modifica
+shader, mapa original, iluminação, cor de tela ou EXE no disco.
+
+[Shadows]
+VSMResolution=0
+VSMFilter=0
+0 = sem filtragem adicional (padrão)
+1 = suavização leve: centro 1/2 + quatro vizinhos 1/8 cada
+2 = suavização mais forte: matriz 3x3 de pesos [1 2 1; 2 4 2; 1 2 1]/16
+Qualquer outro valor fica em 0. Requer fechar o jogo para editar o INI.
+Ambos mantêm 4096x4096; NÃO use junto com VSMResolution=5120/6144/8192.
+
+ESCOLHA NO SELETOR
+Perfil 4: MSAA 8x + nitidez 15, sem filtragem nova.
+Perfil 8: igual ao perfil 4, com VSMFilter=1. Feche o jogo e alterne os perfis.
+Para comparar os dois níveis, altere apenas VSMFilter de 1 para 2 no INI.
+Perfil leve 2 permanece sem filtro. A opção antiga de ModelTrace é avançada
+apenas, não precisa ser testada.
+
+O QUE OBSERVAR
+- Contorno e transições das sombras projetadas nas superfícies e no chão.
+- Se ficarem suaves e mais naturais, sem perder definição: mantenha 1.
+- Se sombra parecer borrada, lavada, faltar ou tiver luz vazando, use 0.
+- Se aparecer diferença entre materiais/passes, cintilação ou queda de FPS,
+  use 0. Não é obrigatório usar a opção 2; custa mais amostras.
+- F4 suspende o filtro junto dos demais efeitos reversíveis. F9 desativa
+  MSAA, SSAA, A2C, AF/LOD seletivo e também esta filtragem. F8 diagnóstico
+  não a utiliza. Para isolar APENAS esta opção, compare 4 e 8 após reinício.
+
+DESEMPENHO E LIMITES
+Somente o primeiro passe de geometria MSAA ao vivo que passar pelas regras
+originais do mod, nos desenhos indexados elegíveis. Não muda todos os passes
+nem todos os mapas de sombra. O shader/sampler original continua fazendo
+seu trabalho com a cópia filtrada temporariamente ligada ao slot 15, tanto
+no draw original quanto no replay; o binding original é restaurado depois.
+Outras passagens de renderização podem usar a versão não filtrada do mapa.
+Uma única cópia privada RG32_FLOAT 4096x4096 = 128 MiB de texels; driver e
+outros buffers não incluídos. Um passe de 5/9 amostras por texel por quadro
+que apresentar um mapa elegível, no máximo um por quadro. O modo 2 tem mais
+custo de GPU; houve testes de CPU, não benchmark real na GTX 1050 Ti.
+O cache é por quadro/passe e recurso, não usa o mapa do quadro anterior.
+Mudança do mapa de origem no mesmo quadro não reutiliza a cópia para o novo.
+Alocação/compilação/gravação incompatível faz a filtragem recuar ao original.
+O runtime D3D11 não retorna HRESULT em ExecuteCommandList; submissão não
+comprova execução/resultado. Atualização inesperada do mapa dentro do mesmo
+passe, além das rotinas observadas, não está completamente rastreada.
+Não é PCF, PCSS, sombra de contato nem novo sistema de iluminação. Não promete
+eliminar light bleeding; VSM pode até aumentar vazamento de luz com blur.
+
+LOG
+VSM_FILTER_READY: recursos privados criados (128 MiB estimados).
+VSM_FILTER_ISSUED: comandos de convolução submetidos.
+VSM_FILTER_BOUND: getter confirmou a cópia no slot 15 antes do draw.
+VSM_FILTER_DISABLED / SKIPPED: preparação ou binding não permitido.
+Sem esses registros não há confirmação de aplicação. Os registros também
+não comprovam melhora visual nem execução correta dos shaders na GPU.
+
+ENGLISH
+Experimental field-shadow VSM convolution, not a screen-space blur or PCF.
+Exact audited shader size/hash, shadowFieldMap t15/fieldMapSampler s15 and
+actual 4096-square RG32_FLOAT view required; depth shadow map t14 unchanged.
+VSMFilter=0 original/default, 1 mild 5-tap cross, 2 stronger 9-tap tent.
+Use only with VSMResolution=0 and live protected MSAA. F4/F9 suspend it;
+F8 stays unfiltered. Profile 8 = profile 4 + VSMFilter=1. Restart to isolate.
+Potential gain: smoother field-shadow edges. Potential cost: one private
+128 MiB map and one 4096-square convolution per eligible frame; higher
+GPU/CPU cost and possible light bleeding, blur, inconsistent passes, shimmer.
+Set VSMFilter=0 and restart if unattractive, slow or incompatible. Native
+shader/map unchanged; temporarily substituted SRV restored after each draw.
+Only eligible direct indexed draws, not all rendering paths. A changed
+source within a frame is not reused; unexpected writes to the same map inside
+a pass are not fully tracked. No actual GPU execution/visual testing yet.
+Static evidence: technical/AUDITORIA_VSM_FILTER_V027.txt. CPU tests: technical/VALIDACAO_V027.txt.
+Technical references:
+https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-8-summed-area-variance-shadow-maps
+https://learn.microsoft.com/en-us/windows/win32/api/d3d11/nf-d3d11-id3d11devicecontext-executecommandlist

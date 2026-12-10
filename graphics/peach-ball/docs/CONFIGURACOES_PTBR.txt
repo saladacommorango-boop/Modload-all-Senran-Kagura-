@@ -1,0 +1,190 @@
+﻿GKARIEL GRAPHICS — MANUAL DE CONFIGURAÇÕES V027
+
+COMO USAR
+O arquivo de configuração é GkarielGraphics.ini, ao lado de SKPeachBall.exe.
+Feche o jogo antes de alterar. Salve com o mesmo nome, não .ini.txt.
+Pode usar ESCOLHER_QUALIDADE.cmd, ou copiar manualmente um INI de Perfis/
+para o arquivo principal. Só o arquivo principal é lido. Faça backup antes.
+
+QUALIDADE — comece pelo perfil 2, aumente se o desempenho permitir.
+Perfil 1: FXAA somente; menor custo esperado, pode suavizar detalhes.
+Perfil 2: MSAA 2x automático; padrão leve, não garantia de 60 FPS.
+Perfil 3: MSAA 4x + nitidez 10; equilíbrio.
+Perfil 4: MSAA 8x + nitidez 15; qualidade alta sem funções novas experimentais.
+Perfil 6: MSAA 8x + nitidez 15 + VSM 5120 experimental (sem SMAA).
+Perfil 7: SSAA geometria 150% + MSAA 2x experimental, sem outros filtros.
+Perfil 5: MSAA 8x + SMAA Ultra + AF 16x + LOD + A2C + nitidez 15.
+          Experimental; exige arquivos SMAA; maior carga e risco visual.
+
+[Diagnostic] — opções principais e de desenvolvimento
+Enabled=1                 0/1. Desliga/ativa todos os hooks do mod.
+SceneSamples=2            0, 2, 4, 8. 0 desliga o MSAA. 8 é o máximo.
+CompareHotkey=115         F4. Comparação A/B; 0 desliga. Suspende efeitos
+                          em tempo real, preserva escolhas. Requer Anisotropy=0; não pode
+                          ter hook nativo VSM instalado.
+                          Ignora durante capturas/retomadas ou MSAA limitado.
+                          F5–F9 e atalhos remapeados ficam suspensos em A/B.
+MSAAHotkey=116            F5. Alterna 2x/4x/8x suportados pela GPU;
+                          0 desliga a tecla. Não altera o INI. Com MSAA OFF,
+                          seleciona a amostragem sem ligar; F9 liga depois.
+                          Não funciona se SceneSamples=0 ou PreviewEnabled=0.
+                          Ignora durante captura, retomada ou F8/F9 simultâneo.
+PreviewEnabled=1          0/1. Permite MSAA ao vivo, inclusive F9.
+PreviewAutoStart=1        0/1. Solicita MSAA uma vez ao iniciar.
+ResumeAfterResize=1       0/1. Retoma MSAA ilimitado ativo após resize válido.
+ResumeAfterCapture=1      0/1. Retoma MSAA ilimitado após captura F8.
+KeepCacheOnSkip=1         0/1. Reutiliza cache após descarte preventivo.
+PerformanceTrace=0        0/1. Registra intervalos de Present (não tempo de GPU).
+PreviewFrames=0           0 = ilimitado; 1–1800 = limite por sessão.
+                          Valor fora do limite superior retorna a 600.
+PreviewCommit=1           0/1. 1 aplica cor protegida; 0 somente replay/teste.
+                          0 NÃO significa economia de GPU: replay ainda roda.
+SceneTargets=0            0 automático (1 ou 2 alvos) no Peach Ball.
+                          1/2 fixos, 4 perfil antigo Estival; não recomendo trocar.
+SceneSeedColor=1          0/1. 1 necessário para preview protegido.
+SceneExtraTargets=1       0/1. Captura diagnóstica dos alvos extras.
+TraceBindings=1           0/1. Necessário para MSAA e filtros com hooks atuais.
+TraceFrames=1             0/1. Necessário para MSAA e filtros com hooks atuais.
+TraceTextureSamples=0     0/1. Registra recursos de textura adicionais (debug).
+AutoCapture=0             0/1. Captura automática inicial (debug).
+CaptureFrames=2           1–3. Quadros por captura; inválido retorna a 2.
+ProbeMSAA=0               0/1. Teste de criação de recursos MSAA (debug).
+GPUProbe=0                0/1. Teste gráfico isolado na GPU (debug).
+RecoverHooks=1            0/1. Necessário para preview; não alterar normalmente.
+RecoverOnlyDuringCapture=1 0/1. Limita recuperação aos períodos F8/MSAA.
+DumpPixelShaders=0        0/1. Exporta shaders locais do jogo (debug; espaço).
+PreviewAfterCapture=0     0/1. Pode iniciar MSAA depois de captura bem-sucedida.
+
+[PostAA] — pós-processamento independente do MSAA
+Enabled=1                 0/1. Habilita a função e seu atalho.
+Mode=0                    0 OFF; 1 FXAA; 2 SMAA 1x; 3 FXAA + temporal;
+                          4 SMAA + temporal (experimental). F7 alterna 0–4.
+                          3/4 usam histórico adaptativo sem vetores de movimento
+                          ou jitter; podem gerar rastros. 4 custa um passe extra.
+SMAAQuality=2             0 Low; 1 Medium; 2 High; 3 Ultra. Afeta modos 2 e 4.
+CacheShaders=1            0/1. Reutiliza até seis shaders de pós-AA já
+                          compilados. Não mantém texturas de tela ou histórico.
+                          Limpa em resize, falha ou troca de dispositivo.
+Hotkey=118                F7. 0 desliga o atalho, não o filtro escolhido.
+SMAA (modos 2 e 4): requer INSTALAR_SMAA.cmd (uma vez) ou arquivos já instalados.
+
+[Clarity] — nitidez
+Enabled=0                 0/1. Estado inicial da nitidez.
+Sharpness=10              0 desliga; 1–40 = intensidade; inválido desliga.
+                          10 suave, 15 equilibrado, 25 forte, 40 máximo.
+                          Nitidez excessiva pode acentuar serrilhado/ruído.
+Hotkey=117                F6. 0 desliga atalho; intensidade 0 não pode ser ligada.
+
+[Overlay]
+Enabled=1                 0/1. Avisos verdes de estado do mod.
+DurationMs=1000           250–5000 ms. Fora da faixa volta a 1000.
+
+[Textures] — experimental, desligado por padrão
+Anisotropy=0              0 original; 2/4/8/16 AF na criação de samplers elegíveis.
+                          Não force junto de MaterialAF sem motivo.
+MaterialAF=0              0 original; 2/4/8/16 AF seletivo, apenas nos draws
+                          elegíveis do passe MSAA e seu replay; restaura estado.
+MaterialUnlockLOD=0       0/1. Requer MaterialAF. Libera LOD travado em zero
+                          somente se a textura possui mipmaps disponíveis.
+                          Não gera mipmaps; pode reduzir cintilação ou nitidez.
+MaterialDetail=0          0–50. Requer MaterialAF. Reduz o MipLODBias em
+                          centésimos: 25 = -0,25; 50 = -0,50. Limita o bias
+                          resultante a no mínimo -1,0. Inválido desliga.
+                          Só funciona com mipmaps elegíveis e faixa LOD aberta.
+                          Pode aumentar cintilação; volte a 0 se necessário.
+MipTrace=0                0/1. Registra mipmaps e samplers na captura F8.
+
+[Geometry]
+ModelTrace=0              0/1 exatos. Registra metadados de geometria apenas
+                          nas capturas diagnósticas F8 (até 1024 desenhos
+                          diretos por quadro). Não altera Model LOD.
+                          Pode aumentar tempo/log durante F8; mantenha 0 para jogar.
+                          Opção avançada apenas; mantenha 0. Veja MODEL_LOD.txt.
+RenderScale=100           100 original; 125, 150, 200 = escala linear experimental.
+                          Só no replay MSAA ao vivo de 1/2 alvos do Peach Ball.
+                          Requer SceneSamples=2/4/8 e PreviewCommit=1 para ver
+                          efeito; não muda janela, UI, texturas HD, sombras ou
+                          resolução interna de todo o motor. F8 fica nativo.
+                          Limite: 4096 em cada dimensão e 384 MiB estimados para
+                          os buffers privados da escala (não VRAM total).
+                          Falha de alocação/estado/resolve volta a 100;
+                          F9/F5 ou resize iniciam nova tentativa. 100 + reinício
+                          desliga só a escala; F4 compara; F9 desliga o replay.
+                          Ganho visual, FPS e suporte real ainda não confirmados.
+AlphaToCoverage=0         0/1. Cobertura seletiva experimental. Somente replay
+                          MSAA protegido e shaders candidatos; não altera
+                          draw original nem garante melhora em todos os cabelos.
+
+[Shadows] — tamanho e filtragem VSM experimentais (exige reinício)
+VSMResolution=0           0 original; 5120, 6144, 8192 = tamanho quadrado.
+                          4096 ou outro valor também mantém o original.
+                          Só a build exata do Peach Ball auditada é elegível.
+                          Solicita tamanho ao CShadowVsm do motor; não é
+                          filtro de sombras, nem altera todas as sombras.
+                          Verifica arquivo, assinaturas e alocação temporária.
+                          Se a verificação falhar, mantém o comportamento original.
+                          Se o hook for instalado, F4 fica indisponível.
+                          Não altera o EXE no disco. Desligue com 0 + reinício.
+                          Veja SOMBRAS_VSM.txt para riscos e estimativas.
+VSMFilter=0               0 original; 1 suavização leve (5 amostras),
+                          2 mais suave (9 amostras), outros valores = 0.
+                          Só shadowFieldMap RG32_FLOAT 4096x4096 nos shaders
+                          auditados, desenhos indexados do passe protegido.
+                          Requer MSAA ao vivo e VSMResolution=0; F4/F9 suspendem.
+                          Cópia privada de 128 MiB e um passe por quadro elegível.
+                          Pode causar vazamento de luz, borrão, inconsistência
+                          entre passes ou queda de FPS. Desligue com 0 + reinício.
+                          Não altera depth map, iluminação ou shaders originais.
+                          Veja FILTRAGEM_SOMBRAS.txt.
+
+ATALHOS — códigos decimais de teclas
+F1=112 F2=113 F3=114 F4=115 F5=116 F6=117 F7=118
+F8=119 (reservado) F9=120 (reservado) F10=121 F11=122 F12=123
+Hotkey aceita 0 ou códigos F1–F12, exceto F8/F9. Não repita a tecla de
+PostAA em Clarity: o atalho de nitidez será desativado. Se MSAAHotkey
+coincidir com PostAA ou Clarity, a tecla de qualidade é desativada. F10 pode conflitar
+com o jogo; preferimos F6/F7. Alterações no INI exigem reinício do jogo.
+Os outros valores booleanos são lidos como zero ou não-zero, mas use 0/1.
+
+DESEMPENHO E COMPATIBILIDADE
+Se houver queda de FPS: VSMFilter=0 e RenderScale=100 primeiro; depois reduza 8x → 4x → 2x ou use perfil 1.
+Se houver artefatos: AlphaToCoverage=0, MaterialDetail=0, MaterialUnlockLOD=0,
+MaterialAF=0, Anisotropy=0. Se persistir, desative nitidez e pós-AA.
+Se ainda persistir, F9 ou SceneSamples=0. Enabled=0 desativa o mod.
+SMAA Ultra tem custo maior que FXAA. A GPU/driver deve oferecer 8x no formato.
+O passe MSAA aceita 320x200 a 4096x4096, dimensões iguais ao backbuffer,
+formatos esperados e clears/estado válidos. Quadros inseguros são descartados.
+Suporte teórico não garante que o jogo disponibilize toda resolução.
+F8 é diagnóstico; não é necessário para jogar. No máximo 4 capturas por execução.
+Render Scale de todo o motor e Model LOD ainda não implementados.
+VSMResolution=0 e VSMFilter=0 mantêm as sombras originais.
+
+V021: para aumentar resolução real sem alterar o EXE, consulte o guia
+RESOLUCAO_SUPERSAMPLING.txt. DSR depende de GPU, driver e modo disponível.
+O mod não ativa DSR ou muda configurações de driver automaticamente.
+
+V022: F5 não modifica o perfil no disco; o próximo lançamento usa o INI.
+A indicação READY significa nível selecionado com MSAA desligado.
+Cache reduz recompilação após a primeira utilização, mas novos buffers ainda
+podem causar pausa. Não garante FPS ou ausência de travamentos.
+
+V023: consulte GUIA_VISUAL_PTBR.txt para decidir o que manter e desligar.
+CompareHotkey aceita 0 ou F1–F12, exceto F8/F9 e teclas já atribuídas.
+A/B não desinstala hooks, não altera o INI nem mede tempo exclusivo de GPU.
+
+ModelTrace=1 (opção avançada; sem perfil no seletor)
+serve para comparar capturas perto/longe na mesma execução. Model LOD real
+continua pendente; não existe opção para forçá-lo.
+
+Perfil 8: sombras suaves experimentais. Igual ao perfil 4, exceto VSMFilter=1.
+O padrão continua MSAA 2x, escala 100, sombras originais e ModelTrace=0.
+
+V028 RC1 — TESTE INTEGRADO / INTEGRATED TEST
+Perfil 9 / Profile 9: 8x + 125% + SMAA Ultra + AF/LOD/A2C + clarity 15 + VSMFilter=1.
+Perfil H / Profile H: same settings, VSMResolution=5120 instead of VSMFilter.
+O perfil 2 continua padrão / Profile 2 remains the default.
+Engine V027 unchanged; 46 INI settings. Temporal modes available via F7.
+Leia TESTE_FINAL_PTBR.txt / Read FINAL_TEST_EN.txt before testing.
+Feche o jogo e execute SALVAR_TESTE.cmd antes de reabrir; o log é sobrescrito.
+Close the game and run SALVAR_TESTE.cmd before relaunch; the log is overwritten.
+SMAA dependencies not bundled; optional installer still required if missing.

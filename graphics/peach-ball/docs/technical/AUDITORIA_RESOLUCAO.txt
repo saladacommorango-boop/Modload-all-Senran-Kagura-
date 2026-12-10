@@ -1,0 +1,14 @@
+SKPeachBall.exe 4285a1c9285a6d2c8ad5dcd8c5e4f8902d2c8e51001402ebc948e359e22c4c9d
+Static table VA 0x140481f60; table index | dimensions | config loader range
+0: 640x360 0..7
+1: 854x480 0..7
+2: 960x540 0..7
+3: 1024x576 0..7
+4: 1280x720 0..7
+5: 1440x810 0..7
+6: 1600x900 0..7
+7: 1920x1080 0..7
+8: 2560x1440 outside clamp
+9: 3840x2160 outside clamp
+Initial maximum index global: 7. Config read at VA 0x1401098c4, clamps 0..7 at 0x1401098ca..0x1401098e5.
+This is one observed table and loader path, not proof of every possible display mode. 1440x900 is present in real V016 logs despite not in this table. No runtime or disk patch attempted.

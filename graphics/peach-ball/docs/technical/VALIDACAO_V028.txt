@@ -1,0 +1,26 @@
+V028 RC1 - INTEGRATED TEST PACKAGE / PEACH BALL
+Renderer: exact original V027 PB17 DLL, unchanged source and binary.
+SHA-256: d12d42ecdcfde9d84e7631171a506faaac5df054a98c986ff632f61b8de9ecfa
+Rebuilt successfully with clang/lld-link for Windows x64; same size (268800
+bytes), differing only at PE COFF timestamp bytes 128 and 129. Shipped
+DLL is the original V027, not the rebuild. Two exports verified.
+Full regression re-executed in sequential chunks: 230 ASan/UBSan CPU mock
+scenarios + 5 synthetic model-report cases + 4 math suites passed.
+See RESULTADO_TESTES_V028.txt. Not actual Direct3D/HLSL execution.
+11 profile files plus default validated, all 46 keys; existing values
+unchanged; default matches light. New profile 9 adds 125% geometry scale
+and mild VSM filter to old profile 5; H replaces filter with native 5120.
+SMAA dependencies still not bundled. Original EXE never modified/distributed.
+Selector routing and collector scope checked statically; Windows CMD and
+PowerShell scripts not executed in this Linux environment. New combined
+profiles have NOT been visually tested together on GPU. Model LOD override
+not implemented and omitted by choice; debug ModelTrace remains off.
+No full-engine SSAA. Native VSM enlargement and VSM filtering incompatible.
+No auto upload; collector saves only current log and INI locally.
+Packaging test output follows:
+PASS 11 presets + shipped default, 46 matching keys, light baseline and compatibility invariants
+PASS integrated profiles: all compatible options; HD vs soft differ only in shadow configuration
+PASS static selector routing, existing destinations and numbered INI backup
+PASS unchanged V027 engine SHA-256
+PASS integrated scale estimate: 198.06 MiB + 128 MiB VSM copy (not total VRAM)
+PASS static collector scope: current log and INI only; no network or deletion

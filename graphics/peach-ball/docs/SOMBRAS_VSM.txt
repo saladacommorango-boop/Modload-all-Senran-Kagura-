@@ -1,0 +1,77 @@
+﻿GKARIEL GRAPHICS V024 PB14 - SOMBRAS VSM / VSM SHADOWS
+
+O QUE FAZ
+Solicita ao caminho nativo CVariantShadowRender/CShadowVsm do Peach Ball
+uma resolução maior para o mapa VSM (Variance Shadow Map). A expectativa
+é contorno de sombra projetada mais definido, não uma mudança da luz,
+cor, escuridão, distância ou suavidade da sombra. O shader original permanece.
+A alteração não cobre todos os mapas de sombra e não é filtragem PCF.
+Não foi validada dentro do jogo. A rotina pode não ser chamada após o hook.
+
+[Shadows]
+VSMResolution=0
+0 = original (recomendado; padrão). 4096 também mantém comportamento original.
+5120, 6144 e 8192 = pedidos experimentais. Outros valores são ignorados.
+Não é um ajuste de resolução da tela. Requer fechar e reabrir o jogo.
+O seletor: perfil 6 é igual ao perfil 4 + VSMResolution=5120, para comparar
+somente o tamanho VSM. Perfil 5 mantém VSM original por padrão.
+Para combinar com perfil 5, edite VSMResolution manualmente após fechar o jogo.
+
+CUSTO TEÓRICO
+Tamanhos | texels relativos | par de buffers (8+4 bytes/texel) | extra vs 4096
+4096    | 1,00x            | 192 MiB                       | 0 MiB
+5120    | 1,56x            | 300 MiB                       | 108 MiB
+6144    | 2,25x            | 432 MiB                       | 240 MiB
+8192    | 4,00x            | 768 MiB                       | 576 MiB
+Estimativa de um par, a partir dos formatos 15/16 e 44 observados no log.
+Não é VRAM medida. Não inclui outros mapas, recursos temporários, alinhamento,
+compressão, driver ou MSAA. Custo real de GPU e memória depende da cena.
+Na GTX 1050 Ti, comece por 5120. 8192 só para testar com margem de memória.
+
+COMO VERIFICAR
+Compare a mesma cena nos perfis 4 e 6 (reinicie entre eles). Observe bordas
+de sombras projetadas no chão e em personagens; se não melhorar, mantenha 0.
+SHADOW_PREFLIGHT ... passed=1: teste temporário de alocação de dois buffers.
+SHADOW_VSM_HOOK_READY: hook instalado, não prova uso pela cena.
+SHADOW_VSM_REQUEST ... requested=5120: pedido encaminhado ao motor.
+Procure TEX_TARGET com tamanho escolhido e formatos correspondentes.
+SHADOW_REFUSED: verificação, proteção ou teste de alocação não permitiu hook.
+Mesmo pedido/alocação com sucesso não prova que a renderização está correta.
+Se aparecer acne, sombras faltando, deslocadas, cintilando, serrilhadas,
+travamentos ou queda de FPS, volte VSMResolution=0 e reinicie. F4 não faz
+comparação quando o hook nativo foi instalado: ele não pode desfazer buffers
+criados no motor. Os outros atalhos continuam disponíveis.
+
+SEGURANÇA E LIMITES
+Só tenta instalar no SKPeachBall.exe exato fornecido para esta auditoria.
+Confere tamanho, FNV-1a64 do arquivo, cabeçalho e assinaturas em memória,
+entrada original da vtable. Não altera o EXE no disco, não modifica texturas
+D3D11 arbitrariamente e não força tamanho em outros callers. Faz uma alocação
+temporária de dois buffers antes de instalar, liberando ambos. Essa checagem
+não garante VRAM mais tarde, nem garante que o motor aceite tamanho maior.
+O hook só muda 4096x4096 vindo do callsite identificado da classe VSM.
+O motor pode conter pressupostos de tamanho fixo em outros locais/shaders.
+Sem validação real de sombras maiores, não é recomendado para publicação
+como recurso estável. Não ativar nas outras versões/jogos.
+
+ENGLISH
+Native VSM size experiment for the exact audited Peach Ball executable.
+Default 0 leaves shadows unchanged; allowed requests: 5120, 6144, 8192.
+Profile 6 = profile 4 + 5120 request. Compare after restarting the game.
+Potential benefit: finer projected-shadow edges, not a new shadow filter.
+Possible visual problems: incorrect/missing shadows, acne, shimmering,
+misalignment. Approximate one observed color/depth pair: 192 MiB at 4096,
+300 MiB at 5120, 432 MiB at 6144, 768 MiB at 8192. Not measured VRAM.
+No guarantee that engine uses requested size or rendering remains correct.
+File/build and mapped signatures/slot verified before native hook install;
+temporary resource allocation is only a preflight check, not a VRAM guarantee.
+SHADOW_VSM_REQUEST records a forwarded request; TEX_TARGET records observed
+resource descriptors. No changes to EXE on disk. If native hook installed,
+F4 is blocked; restart with VSMResolution=0 to compare or revert.
+Other shadow paths and filtering unchanged. No internal SSAA or model LOD.
+Real Windows/GPU validation remains pending. See technical/AUDITORIA_VSM_V024.txt.
+
+V027: VSMFilter agora é uma opção separada (veja FILTRAGEM_SOMBRAS.txt).
+O pedido de resolução descrito acima não filtra sombras. O filtro V027
+exige VSMResolution=0, portanto não combine as duas experiências.
+V027: optional field-map filtering is separate; do not combine with HD VSM.

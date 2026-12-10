@@ -1,0 +1,71 @@
+﻿GKARIEL GRAPHICS V026 PB16 - MODEL LOD / MESH INVESTIGATION
+
+PT-BR
+Model LOD e a escolha de malhas com niveis de detalhe diferentes, geralmente
+conforme a distancia da camera. Diferente de AF, mipmaps e SSAA: esses filtros
+nao aumentam o numero de vertices/poligonos do modelo original.
+Uma alteracao real poderia preservar silhuetas e detalhes dos personagens e
+cenario a distancia. Pode aumentar custo de geometria, animacao, CPU/GPU e VRAM.
+Nao sabemos se o Peach Ball possui variantes de malhas ou selecao por distancia.
+A auditoria de texto/RTTI do EXE fornecido nao identificou controle de Model LOD.
+Nao foram fornecidos os arquivos das malhas. Nao alteramos geometria ou EXE.
+
+O QUE A V026 IMPLEMENTA
+[Geometry]
+ModelTrace=0
+0: desligado (padrao em todos os perfis de qualidade).
+1: diagnostico em capturas, nao melhoria visual.
+Na V027, a opcao 8 seleciona sombras suaves. O diagnostico de modelos
+foi retirado do seletor; todos os perfis mantem ModelTrace=0.
+
+ROTEIRO HISTORICO DE DIAGNOSTICO (nao necessario no plano atual)
+- Se quiser investigar por conta propria, feche o jogo e use ModelTrace=1.
+- Na mesma fase/mesma sessao, mantenha personagem e objeto identificaveis.
+- Capture com F8 perto da camera (aguarde CAPTURE DONE). Afaste a camera sem
+  trocar a fase/material/roupa, se o jogo permitir, e capture novamente.
+- Repita se houver margem; maximo 4 capturas por execucao, 1 a 3 quadros cada.
+- Guarde o GkarielGraphics.log antes de abrir o jogo novamente. Envie o log
+  junto dos testes integrados e descreva qual captura era perto/longe.
+- Nenhuma ferramenta adicional e necessaria para jogar ou enviar o log.
+
+LIMITES DA CAPTURA
+A DLL usa getters D3D11 do contexto imediato principal e libera referencias
+COM recebidas. Registra formato do indice, quantidade, offset, base de vertice,
+instancias, topologia, layout, shaders, buffers e strides. As identidades
+binding/range incluem enderecos desta sessao; podem ser reutilizados.
+Nao le os vertices/indices em si, nao faz readback extra, nao troca o estado,
+nao identifica automaticamente personagens, distancia, contagem de triangulos
+unicos ou qual malha e melhor. Pode registrar interface, sombras, outros passes.
+Apenas desenhos diretos interceptados; listas de comandos, indiretos e DrawAuto
+sao contados como opacos quando observados. Hooks podem omitir chamadas.
+Limite de 1024 registros por quadro e contadores de descarte/incompletude.
+A captura F8 ja pode fazer readback de imagem e causar pausa; a coleta adicional
+pode aumentar essa pausa. ModelTrace=0 + reinicio desativa somente a coleta.
+
+ANALISE PARA DESENVOLVIMENTO
+python ../src/compare_model_trace.py GkarielGraphics.log 1 2
+Compara duas capturas do mesmo arquivo/sessao; nao concatenar logs.
+Aponta grupos de desenhos com mesmas ligacoes/contexto e contagens diferentes,
+ou ligacoes alternativas em contexto semelhante. Sao candidatos, nao prova.
+Mudancas de visibilidade, passes, efeitos e buffers compartilhados tambem podem
+explicar a diferenca. Sem vincular os dados a um modelo/camera e encontrar a
+rotina de selecao nativa, nao ha substituicao segura. Nenhum ModelLOD=1 ficticio.
+
+ENGLISH
+Model LOD selects alternative meshes, generally by camera distance. It is not
+texture LOD, anisotropy or supersampling. A real high-detail override might
+preserve geometry at distance, at extra geometry/skinning/draw/VRAM cost.
+The supplied EXE's printable names did not identify a confirmed LOD selector;
+mesh assets are absent. No geometry modification or executable patch is made.
+ModelTrace=1 enables bounded metadata-only diagnostics during F8, not quality.
+Default 0; selector option 8 enables it with 2x MSAA. For the eventual combined
+test, capture near/far in one unchanged scene in the same launch and save the
+log before restarting. Run the Python report only if desired; not required.
+The report is heuristic. Pointer identity can be reused, and direct draw counts
+are not unique model polygon counts. Indirect/deferred paths and missing hooks
+limit coverage. Keep ModelTrace=0 for normal play. No actual LOD override yet.
+
+V027: Model LOD foi deixado fora do plano de melhorias. Não é necessário
+testar a captura. ModelTrace=0 nos perfis atuais. O antigo perfil de diagnóstico
+foi preservado no arquivo histórico V028 de desenvolvimento; o seletor 8 agora é o perfil de sombras suaves.
+V027: no Model LOD override planned; no model-trace test required.

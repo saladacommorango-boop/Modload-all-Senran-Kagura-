@@ -1,0 +1,164 @@
+﻿GKARIEL GRAPHICS V028 RC1 (engine V027) — GUIA DE COMPARAÇÃO VISUAL
+PEACH BALL | O que cada recurso faz, custo esperado e como desligar
+
+ANTES DE TESTAR
+O padrão é MSAA 2x. Nenhum efeito experimental é ativado por padrão.
+F4 suspende efeitos em tempo real e F4 novamente restaura os anteriores.
+A comparação não reverte o AF global de criação de samplers: por isso
+requer [Textures] Anisotropy=0. Todos os perfis fornecidos usam 0.
+F4 também fica bloqueado se o hook de resolução VSM foi instalado.
+Enquanto estiver em A/B, as outras teclas do mod não alteram o perfil.
+A/B não desinstala os hooks nem altera o INI. Uma comparação de FPS
+com a DLL removida é necessária para medir o custo total do mod.
+A indicação ORIGINAL IMAGE significa efeitos de runtime suspensos;
+MOD RESTORED significa pedido restaurado, não prova de aplicação.
+Para conferir a mesma cena, use câmera parada e depois movimento.
+Evite avaliar transições, loading, capturas F8 ou o primeiro segundo
+após alternar, quando podem ocorrer alocações e compilação.
+
+EFEITOS E SINTOMAS
+1. MSAA 2x/4x/8x — suaviza as bordas geométricas de personagens e cenário.
+   Compare silhuetas, acessórios e objetos diagonais. O mod repete um passe
+   elegível em buffers multiamostrados e resolve a cor com proteção; não é
+   MSAA nativo do motor inteiro. Texturas internas, efeitos e UI podem não mudar.
+   Custo: médio/alto; replay de geometria, memória e resolve. 8x não significa
+   necessariamente quatro vezes o custo de 2x. FPS real depende da cena.
+   Se pesado: F5 (8->2->4 ou outro nível suportado); F9 desliga temporariamente.
+   Para persistir: [Diagnostic] SceneSamples=2/4/8; =0 desliga o MSAA.
+   Se piscar ou houver partes escuras erradas, compare com F9 e desative A2C.
+   AF seletivo/LOD dependem do passe MSAA ativo; F9 também os suspende.
+
+2. FXAA — filtro de contornos na imagem final, incluindo bordas não tratadas
+   pelo MSAA. Pode suavizar letras, HUD e detalhes muito finos.
+   Custo esperado: baixo, um passe fullscreen e cópias.
+   Se borrado: [PostAA] Mode=0 ou Mode=2 (SMAA, se instalado).
+   F7 alterna OFF/FXAA/SMAA/FXAA temporal/SMAA temporal.
+
+3. SMAA — antisserrilhamento morfológico: detecta bordas e combina pixels.
+   Compare diagonais, contornos finos, detalhes da roupa e texto de interface.
+   Custo esperado: baixo a médio, três passes e buffers de trabalho.
+   [PostAA] SMAAQuality=0 Low, 1 Medium, 2 High, 3 Ultra.
+   Se pesado: diminua qualidade ou Mode=1 (FXAA), ou Mode=0.
+   Requer INSTALAR_SMAA.cmd se os arquivos auxiliares estiverem ausentes.
+   Se imagem excessivamente suave, tente apenas MSAA (Mode=0).
+
+4. Temporal adaptativo — combina o resultado espacial atual com histórico
+   rejeitado em mudanças grandes. Pode reduzir cintilação em movimento.
+   Sem vetores de movimento nem jitter: NÃO é TAA completo. Pode gerar ghosting,
+   rastros e perda de detalhe, principalmente em câmera e bola rápidas.
+   Mode=3 (FXAA+temporal) ou 4 (SMAA+temporal). Para retirar apenas temporal,
+   use Mode=1 ou 2 respectivamente. Mode=0 retira todo pós-AA.
+   Custo esperado: maior que seu filtro espacial (histórico, passe e cópia).
+
+5. AF seletivo — melhora texturas vistas obliquamente, como piso e laterais.
+   [Textures] MaterialAF=0/2/4/8/16. Só em draws elegíveis, com associação
+   shader/sampler/textura reconhecida, mipmaps existentes e passe protegido.
+   Não aumenta a resolução da textura. Custo de amostragem e CPU depende
+   de quantos draws são elegíveis. Não é AF global; pode não mudar uma cena.
+   Se houver defeitos ou peso, teste 8, depois 4, ou MaterialAF=0.
+   Anisotropy=0 preserva o AF original. O hook antigo Anisotropy=2/4/8/16
+   altera samplers durante sua criação, é menos seletivo, não se recomenda
+   combinar com MaterialAF. Não pode ser desfeito por F4; reinicie o jogo.
+
+6. Desbloqueio de mipmaps — permite selecionar níveis menores de textura
+   onde a cadeia já existe, se o sampler elegível estava travado em zero.
+   [Textures] MaterialUnlockLOD=1; requer MaterialAF diferente de 0.
+   Pode reduzir ruído à distância ou suavizar texturas que antes eram nítidas.
+   Se a textura ficar lavada, MaterialUnlockLOD=0. Não cria mipmaps novos.
+
+7. Texture LOD / detalhe — reduz o bias do mipmap em 0 a 0,50.
+   [Textures] MaterialDetail=0..50; 25 equivale a reduzir bias em 0,25.
+   Requer MaterialAF e faixa LOD aberta. O ajuste favorece níveis detalhados.
+   Se piso, roupas ou padrões distantes cintilarem, MaterialDetail=0 primeiro.
+   Não é resolução HD nem Model LOD. Pode aumentar largura de banda.
+
+8. Alpha-to-Coverage (A2C) — usa alfa final para modular a cobertura MSAA
+   de shaders candidatos de recorte. Somente no replay privado protegido,
+   sem modificar a geometria original. Nem todo cabelo é elegível.
+   Compare fios, bordas finas e transparência; podem surgir pontilhados,
+   falhas aparentes ou aspecto diferente em movimento. Custo dependente da cena.
+   [Geometry] AlphaToCoverage=0 desliga. Se houver defeito de recorte, este
+   é o primeiro ajuste experimental a retirar. Não corrige transparência geral.
+
+9. Nitidez adaptativa — aumenta contraste local leve em detalhes, evitando
+   reforçar fortemente contornos de alto contraste. Não cria textura HD.
+   Afeta também UI, cabelo e padrões finos na imagem final.
+   [Clarity] Enabled=0 ou Sharpness=0 desliga; 0..40, 10 leve, 15 moderado.
+   F6 alterna se Sharpness>0. Se halo, grão ou serrilhado voltar, reduza ou desligue.
+   Custo esperado: baixo, uma cópia e um passe de cinco amostras.
+
+10. Cache, recuperação, retomada e avisos — não embelezam a imagem.
+   KeepCacheOnSkip=1, CacheShaders=1 reduzem recriações/recompilações;
+   ResumeAfterResize=1 e ResumeAfterCapture=1 tentam manter MSAA ativo.
+   [Overlay] Enabled=0 retira avisos; não desliga os filtros.
+   PerformanceTrace=1 registra intervalos de Present, não ocupação de GPU.
+   MipTrace, DumpPixelShaders, F8 e probes servem para diagnóstico; mantenha
+   desligados em uso comum. TraceBindings/TraceFrames e RecoverHooks são
+   necessários para MSAA e filtros atuais; não desligue para ganhar desempenho.
+
+11. Resolução das sombras VSM — solicita mais texels no mapa de sombras.
+   Observe contornos das sombras projetadas, não o modelo em si. Pode
+   produzir sombra mais nítida, mas também serrilhado, acne, desalinhamento
+   ou ausência de sombras se o motor usar constantes fixas. Alto custo
+   potencial de VRAM. Compare perfis 4 e 6 com reinício; eles diferem no VSM.
+   [Shadows] VSMResolution=0 desliga. 5120, 6144, 8192 experimentais.
+   Veja SOMBRAS_VSM.txt. O F4 não reverte recursos nativos já criados.
+
+12. Filtragem VSM (V027) — suaviza o mapa de campo, não a imagem final.
+   VSMFilter=1: efeito leve, 5 amostras; 2: efeito mais forte, 9 amostras.
+   Observe bordas de sombras projetadas no chão e transições nas superfícies.
+   Luz vazando onde deveria estar escuro, sombra lavada, borrada ou diferente
+   entre materiais são sinais para desligar. Não aumenta a resolução.
+   Cópia de 128 MiB e um passe em 4096x4096 por quadro elegível: pode pesar.
+   Compare perfil 4 com 8, sem VSM HD. Se feio/pesado, VSMFilter=0 + reinício.
+   F9 desativa junto com MSAA; F4 suspende todos os efeitos reversíveis.
+   Veja FILTRAGEM_SOMBRAS.txt. Não confundir com PCF ou sombras de contato.
+
+SUPERSAMPLING DE GEOMETRIA (SSAA experimental)
+   [Geometry] RenderScale=125/150/200. Renderiza a geometria elegível em
+   mais pixels reais e reduz a cor protegida para o tamanho nativo.
+   Observe linhas finas, bordas, bola, mesa, roupas e detalhes durante a ação.
+   O filtro de segurança pode rejeitar diferenças; não promete nitidez em
+   todas as texturas. Outros passes, UI, sombras, profundidade e MRTs do jogo
+   permanecem nativos. Maior custo de GPU/VRAM e CPU no replay. Pode causar
+   contornos inconsistentes, recortes ou cintilação; use 100 + reinício.
+   Compare perfil 7 com 2. F4 suspende efeitos; F9 suspende MSAA e SSAA juntos.
+   F5 troca amostras MSAA, não a escala. Não combine 200% com 8x de início.
+   Procure RENDER_SCALE_COMMIT e RENDER_SCALE_FALLBACK no log.
+
+ROTEIRO DE TESTE INTEGRADO (sem necessidade de novo teste intermediário)
+Comece com perfil 4: MSAA 8x, nitidez 15. Compare F4, depois F5/F6/F7.
+Observe a mesma área com câmera parada e em movimento. Em Peach Ball,
+verifique especialmente bola rápida, bordas da mesa, chão e roupas.
+Para cada mudança, espere estabilizar e observe FPS/fluidez por 30–60 s.
+Só depois use perfil 5 para experimentar AF/LOD/A2C e SMAA Ultra.
+Altere uma opção de cada vez no INI, com o jogo fechado e backup feito.
+Se houver queda de FPS, desative VSMFilter, reduza RenderScale para 100, retire temporal, reduza 8x para 4x, reduza SMAA e
+nitidez; se persistir, retire AF seletivo. Se for artefato visual, desative
+primeiro o efeito correspondente ao sintoma acima. F9 não isola somente A2C.
+Meta de 60 FPS é objetivo, não resultado medido na V027.
+
+AINDA NÃO IMPLEMENTADOS
+Filtragem das demais sombras, inclusive depth map do slot 14, não alterada.
+Não force comparação em samplers comuns.
+Render scale de todo o motor e Model LOD ainda não existem nesta versão. DSR opcional está documentado em RESOLUCAO_SUPERSAMPLING.txt;
+não é implementado pelo mod. Não confundir nitidez com texturas HD.
+V017–V027 aguardam validação real no Windows/GPU. Testes simulados não
+comprovam aparência, FPS ou compilação HLSL no driver.
+
+MODEL LOD — investigação (não é um efeito ativo)
+Model LOD é a escolha de versões de uma malha por distância/visibilidade.
+Uma alteração real poderia manter detalhes de silhueta longe da câmera,
+mas também aumentar vértices, custo de desenho, animação e memória.
+A V026 apenas registra os desenhos; nenhum ganho visual é esperado.
+ModelTrace=0 desativa a captura adicional. A opção 1 não é melhoria gráfica.
+
+V028 RC1 — TESTE INTEGRADO / INTEGRATED TEST
+Perfil 9 / Profile 9: 8x + 125% + SMAA Ultra + AF/LOD/A2C + clarity 15 + VSMFilter=1.
+Perfil H / Profile H: same settings, VSMResolution=5120 instead of VSMFilter.
+O perfil 2 continua padrão / Profile 2 remains the default.
+Engine V027 unchanged; 46 INI settings. Temporal modes available via F7.
+Leia TESTE_FINAL_PTBR.txt / Read FINAL_TEST_EN.txt before testing.
+Feche o jogo e execute SALVAR_TESTE.cmd antes de reabrir; o log é sobrescrito.
+Close the game and run SALVAR_TESTE.cmd before relaunch; the log is overwritten.
+SMAA dependencies not bundled; optional installer still required if missing.

@@ -1,0 +1,7 @@
+SKPeachBall.exe 4285a1c9285a6d2c8ad5dcd8c5e4f8902d2c8e51001402ebc948e359e22c4c9d size 5171200 FNV64 0xc4e4c172a1955b20
+VariantShadowRender constructor 0x1400ebbb0; VSM virtual call 0x1400ebc93; return 0x1400ebc96.
+CShadowVsm vtable 0x140429a90 slot 1 -> 0x1402747a0, receives width and height in EDX/R8D.
+CColorDepthRenderTarget vtable 0x14042a218 slot 3 -> 0x14027fbd0, stores width and height at this+0x20/+0x24.
+The VSM method forwards these dimensions and sets color format 16 in engine state; runtime log showed formats 15/16 and 44/45/46 at 4096 square.
+Other native shadow paths exist. No proof of higher resolution support or correct visual results until Windows testing.
+PASS static build, RTTI, vtable and code signature checks (read-only).

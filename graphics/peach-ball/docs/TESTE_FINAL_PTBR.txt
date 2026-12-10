@@ -1,0 +1,91 @@
+﻿GKARIEL GRAPHICS ENHANCER — V028 RC1 / PEACH BALL
+ROTEIRO DE TESTE INTEGRADO | Engine V027 (DLL inalterada)
+
+INSTALAÇÃO
+1. Feche o jogo. Guarde a DLL d3d11.dll e o GkarielGraphics.ini antigos.
+2. Extraia o ZIP ao lado de SKPeachBall.exe. Não substitua dinput8.dll,
+   ASI, arquivos da tradução, saves ou EXE. O pacote não contém o jogo.
+3. Se ainda não tem SMAA, execute INSTALAR_SMAA.cmd uma vez, com internet.
+   São necessários GkarielSMAA.hlsl, GkarielSMAA_Area.bin (179200 bytes)
+   e GkarielSMAA_Search.bin (1024 bytes). Se falhar, use FXAA ou Mode=0.
+4. Abra ESCOLHER_QUALIDADE.cmd e escolha 9 (teste integrado).
+   O INI anterior recebe backup numerado. Padrão do ZIP continua perfil 2.
+5. Abra Peach Ball em 1440x900 (ou 1360x768). Use uma mesa com personagens,
+   objetos finos e sombras visíveis. Não avalie no carregamento.
+
+PERFIL 9 — TODOS OS EFEITOS COMPATÍVEIS PRINCIPAIS
+MSAA 8x + SSAA de geometria 125% + SMAA Ultra + nitidez 15 + AF seletivo 16x,
+MaterialUnlockLOD=1, MaterialDetail=25, AlphaToCoverage=1, VSMFilter=1.
+Temporal disponível pelo F7; fica desligado inicialmente para facilitar
+identificar rastros. VSMResolution=0 e Anisotropy=0 preservam a comparação F4.
+PerformanceTrace=1; não há dump de shaders nem rastreamento de modelos.
+O SSAA é parcial e pode retornar a 100% se um shader/estado não for seguro.
+
+COMPARAÇÃO NA MESMA SESSÃO
+A. Jogue por 1–2 minutos; observe bola, contornos, roupas, fundo e sombras.
+   F4: suspende os efeitos de runtime. Compare parado e em movimento.
+   F4 novamente: restaura as escolhas. A/B não remove os hooks da DLL.
+B. F5: 8x -> 2x -> 4x -> 8x (níveis anunciados pela GPU). Veja fluidez e bordas.
+   F6: compare nitidez 15 ligada/desligada. F7: compare os pós-AA.
+   Sequência F7: 0 OFF -> 1 FXAA -> 2 SMAA -> 3 FXAA+temporal ->
+   4 SMAA+temporal -> 0. No perfil 9 começa em 2. Temporal não é TAA completo.
+   F9: suspende MSAA e seus efeitos dependentes (SSAA, A2C, AF/LOD, VSM filter).
+C. Mude uma resolução pelo menu do jogo (ex. 1280x720), volte à mesa e
+   confira a retomada do MSAA. Volte à resolução de uso. F8 é opcional e
+   captura o replay nativo para diagnóstico, NÃO a imagem final com SSAA.
+   Não meça FPS durante F8, loading ou nos segundos após alternar filtros.
+D. Feche o jogo. Execute SALVAR_TESTE.cmd antes de reiniciar ou mudar perfil.
+   Envie o Teste_Gkariel_*.zip junto da sua impressão visual e FPS observado.
+   Ele contém somente o log atual e o INI; as teclas F4–F9 não salvam o INI.
+   Informe as mudanças ao vivo (ex.: F5 8x->4x, F7 modo 4) nas observações.
+   Se o coletor falhar, copie GkarielGraphics.log e GkarielGraphics.ini.
+   Atenção: o log é sobrescrito ao abrir o jogo novamente.
+
+SEGUNDO TESTE APENAS SE QUISER COMPARAR SOMBRAS HD
+Feche o jogo, salve o log e escolha H. É igual ao perfil 9, exceto:
+VSMResolution=5120, VSMFilter=0. Não combine resolução HD com VSMFilter.
+O tamanho maior depende da versão exata do EXE e do teste de alocação.
+Se o hook VSM for instalado, F4 fica bloqueado. Compare com perfil 9 ou
+com VSMResolution=0 após reiniciar. Salve o segundo log separadamente.
+Perfis 6, 7 e 8 continuam disponíveis para isolar HD, SSAA e filtro VSM.
+
+SE NÃO GOSTAR OU FICAR PESADO (feche o jogo antes de editar o INI)
+Sintoma                        Ajuste recomendado
+Queda de FPS                   [Shadows] VSMFilter=0; [Geometry] RenderScale=100
+                               depois SceneSamples=4 ou 2, SMAAQuality=2.
+Sombra lavada/luz vazando      VSMFilter=0; teste original em vez de modo 2.
+Sombra deslocada/desaparecida  VSMResolution=0; reinicie.
+Contorno/recorte estranho      RenderScale=100; AlphaToCoverage=0 (um por vez).
+Cabelo pontilhado              AlphaToCoverage=0.
+Piso/roupa cintilando          [Textures] MaterialDetail=0; depois MaterialAF=0.
+Textura muito suavizada        MaterialUnlockLOD=0; compare com MaterialAF=0.
+Defeito de material            MaterialAF=0; Anisotropy=0.
+Imagem borrada                 [PostAA] Mode=0, ou SMAA em vez de FXAA.
+Rastro/ghosting                Mode=2 se estava 4; Mode=1 se estava 3.
+Halo, grão, excesso de nitidez [Clarity] Enabled=0 ou Sharpness=0; F6.
+Falha persistente              Escolha perfil 2. F9 ou SceneSamples=0 desliga MSAA.
+                               Para baseline sem DLL, feche e remova somente
+                               a DLL do Gkariel (restaure a anterior se existia).
+Mude um ajuste por vez e preserve os logs; use CONFIGURACOES_PTBR.txt para limites.
+
+O QUE PROCURAR NO LOG (não é necessário editar)
+PREVIEW_RESOLVE_ISSUED = resolve protegido submetido; PREVIEW_STATUS = cobertura.
+RENDER_SCALE_COMMIT scale=125 = escala privada usada no resolve; scale=100 ou
+RENDER_SCALE_FALLBACK = retorno a nativo. Não é SSAA de todos os passes.
+POSTAA_READY/APPLIED = shader/passe submetido; SHARP_APPLIED = nitidez submetida.
+MATERIAL_AF_APPLIED = sampler substituído em desenho elegível; CUTOUT_A2C_REPLAY
+= cobertura usada no replay candidato. VSM_FILTER_ISSUED/BOUND = filtro/substituição
+seletiva do campo de sombra; SHADOW_VSM_REQUEST = tamanho pedido ao motor.
+PERF_PRESENT = média dos intervalos de Present e intervalos longos; não é
+ocupação de GPU nem benchmark isolado. Ausência de uma marca pode indicar
+que não houve material/passe elegível ou que o recurso voltou ao original.
+Os registros de submissão não garantem que a imagem ficou bonita/correta.
+
+LIMITES
+Em 1440x900, escala 125% e 8x (MRT2), a estimativa da escala privada é ~198 MiB.
+O filtro VSM acrescenta ~128 MiB. Juntos ~326 MiB estimados, sem o restante do
+jogo, pós-AA, nitidez, buffers do driver ou outras alocações. O limite de 384 MiB
+se refere à escala privada, não à VRAM total. Em resoluções maiores pode ocorrer
+fallback. 150% e 200% continuam opcionais, não use tudo no máximo às cegas.
+Model LOD foi dispensado; ModelTrace=0. Não há override de malhas.
+Esta é uma candidata de teste, não uma release validada no Windows.
