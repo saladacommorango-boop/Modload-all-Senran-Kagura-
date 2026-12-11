@@ -10,11 +10,11 @@ This project aims to improve visual quality and make translations, texture modif
 
 | Game | ModLoad | Status | Text Manager | Graphics |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | In development | In development |
+| Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | [Source — V1.0 Beta](estival-text-manager) (release pending) | In development |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | In development | In development |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | Coming soon | Coming soon |
-| Reflexions | Coming soon | Experimental | Coming soon | Coming soon |
+| Reflexions | Coming soon | Experimental | [Source — V1.0 Beta](reflexions-text-manager) (experimental; release pending) | Coming soon |
 | Bon Appétit! | Coming soon | Experimental | Coming soon | Coming soon |
 | Ninja Wars | Coming soon | Experimental | Coming soon | Coming soon |
 
@@ -78,11 +78,11 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 
 | Jogo | ModLoad | Situação | Gerenciador de Textos | Melhorias Gráficas |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | Em desenvolvimento | Em desenvolvimento |
+| Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | [Código — V1.0 Beta](estival-text-manager) (release pendente) | Em desenvolvimento |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | Em desenvolvimento | Em desenvolvimento |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | Em breve | Em breve |
-| Reflexions | Em breve | Experimental | Em breve | Em breve |
+| Reflexions | Em breve | Experimental | [Código — V1.0 Beta](reflexions-text-manager) (experimental; release pendente) | Em breve |
 | Bon Appétit! | Em breve | Experimental | Em breve | Em breve |
 | Ninja Wars | Em breve | Experimental | Em breve | Em breve |
 
