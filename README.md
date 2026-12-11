@@ -10,15 +10,17 @@ This project aims to improve visual quality and make translations, texture modif
 
 | Game | ModLoad | Status | Text Manager | Graphics |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | [Source — V1.0 Beta](estival-text-manager) (release pending) | In development |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | In development | In development |
-| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
+| Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | In development |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | Pending validation | In development |
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | Coming soon | Coming soon |
-| Reflexions | Coming soon | Experimental | [Source — V1.0 Beta](reflexions-text-manager) (experimental; release pending) | Coming soon |
-| Bon Appétit! | Coming soon | Experimental | Coming soon | Coming soon |
+| Reflexions | Coming soon | Experimental | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon |
+| Bon Appétit! | Coming soon | Experimental | Pending validation | Coming soon |
 | Ninja Wars | Coming soon | Experimental | Coming soon | Coming soon |
 
-Each game requires its own compatible ModLoad and Graphics version.
+Each game requires its own compatible ModLoad and Graphics version. The Status column refers to ModLoad; Text Managers are released separately.
+
+**Reflexions — experimental compatibility:** tested only on the initial PC release. Current Steam versions have not been tested and may be incompatible with the Text Manager, ModLoad and existing translations.
 
 ## Graphics
 
@@ -60,7 +62,7 @@ Texture Manager supports texture extraction, replacement, cross-game adaptation,
 
 ## Installation
 
-Download the ModLoad or Graphics package corresponding to your game and follow the instructions provided on its release page.
+Download the ModLoad, Graphics or Text Manager package corresponding to your game and follow the instructions provided on its release page. Text Managers can export complete modified files without requiring ModLoad; differential ZIPs require a compatible ModLoad.
 
 Translations, texture mods and graphics enhancements are distributed separately.
 
@@ -78,15 +80,17 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 
 | Jogo | ModLoad | Situação | Gerenciador de Textos | Melhorias Gráficas |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | [Código — V1.0 Beta](estival-text-manager) (release pendente) | Em desenvolvimento |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | Em desenvolvimento | Em desenvolvimento |
-| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
+| Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | Em desenvolvimento |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | Aguardando validação | Em desenvolvimento |
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | Em breve | Em breve |
-| Reflexions | Em breve | Experimental | [Código — V1.0 Beta](reflexions-text-manager) (experimental; release pendente) | Em breve |
-| Bon Appétit! | Em breve | Experimental | Em breve | Em breve |
+| Reflexions | Em breve | Experimental | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve |
+| Bon Appétit! | Em breve | Experimental | Aguardando validação | Em breve |
 | Ninja Wars | Em breve | Experimental | Em breve | Em breve |
 
-Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics.
+Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics. A coluna Situação refere-se ao ModLoad; os Gerenciadores de Textos são publicados separadamente.
+
+**Reflexions — compatibilidade experimental:** testado somente na primeira versão lançada para PC. As versões atuais da Steam não foram testadas e podem ser incompatíveis com o Gerenciador de Textos, o ModLoad e as traduções existentes.
 
 ## Graphics — Melhorias Gráficas
 
@@ -128,7 +132,7 @@ O **Gerenciador de Textos** oferece ferramentas específicas para cada jogo, per
 
 ## Instalação
 
-Baixe o pacote do ModLoad ou Graphics correspondente ao seu jogo e siga as instruções disponíveis na página da versão.
+Baixe o pacote do ModLoad, Graphics ou Gerenciador de Textos correspondente ao seu jogo e siga as instruções disponíveis na página da versão. Os Gerenciadores de Textos podem exportar arquivos completos modificados sem exigir ModLoad; ZIPs diferenciais exigem um ModLoad compatível.
 
 Traduções, mods de texturas e melhorias gráficas são distribuídos separadamente.
 
