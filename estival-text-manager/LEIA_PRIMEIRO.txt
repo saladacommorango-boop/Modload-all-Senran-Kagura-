@@ -1,0 +1,19 @@
+ESTIVAL VERSUS - GERENCIADOR DE TEXTOS V1.0 BETA (programa V001)
+
+1. Instale Python 3.10 ou superior com Tkinter no Windows.
+2. Execute INSTALL_DEPENDENCIES.bat e depois START.bat.
+3. Clique em Portugues para trocar a interface.
+4. Leia a pasta original do jogo (a pasta que contem GameData).
+5. Escolha o idioma da traducao. Por padrao, somente os glifos necessarios
+   nos textos editados serao gerados. Alfabeto completo e opcional.
+6. Use os filtros e a busca. Shift+clique, Ctrl+clique e Ctrl+A selecionam
+   linhas para exportar CSV. Importe somente CSVs com a mesma base original.
+7. Gere um ModLoad ZIP (pode salvar em modload) ou arquivos completos
+   modificados. O GameData original nao sera sobrescrito.
+
+Nao acompanha traducao, arquivos do jogo ou fontes externas.
+O suporte a outros alfabetos precisa ser confirmado dentro do jogo.
+A importacao de mods e a preservacao de texturas foram testadas offline;
+para reconstruir texturas reais, sao necessarios os CATs originais.
+O JSON de legendas USM e preservado separadamente, sem conversao.
+Veja README.md para detalhes e limites.

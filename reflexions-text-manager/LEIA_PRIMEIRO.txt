@@ -1,0 +1,11 @@
+Compatibilidade experimental — apenas as primeiras versões para PC. O desenvolvimento e os testes anteriores dentro do jogo utilizaram cópias não oficiais (piratas) das primeiras versões lançadas para PC. As versões atuais da Steam não foram testadas. O gerenciador, o ModLoad correspondente e traduções feitas para as versões iniciais podem não funcionar nas versões atuais; incompatibilidades são prováveis. Utilize sua própria instalação legítima e arquivos originais intactos. Nenhum arquivo original ou cópia do jogo é distribuído.
+
+REFLEXIONS TEXT MANAGER V1.0 BETA
+
+1. Instale Python 3.10+ com Tkinter.
+2. Execute INSTALL_DEPENDENCIES.bat.
+3. Execute START.bat.
+4. Leia README.md ou README.pt-BR.md e AI_CSV_GUIDE.txt.
+
+Escolha a pasta do jogo ou GameData. Use os arquivos originais.
+Ferramenta beta; nenhum arquivo do jogo incluido.
