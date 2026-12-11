@@ -14,15 +14,17 @@ This project aims to improve visual quality and make translations, texture modif
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | Pending validation | In development |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | Coming soon | Coming soon |
-| Reflexions | V007 — pending upload | Experimental — early PC builds only | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon |
-| Bon Appétit! | V007 — pending upload | Experimental — early PC builds only | Pending validation | Coming soon |
-| Ninja Wars | V005 — pending upload | Experimental — translation reported working | Coming soon | Coming soon |
+| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | Available — Experimental (early PC builds) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Available — Experimental (early PC builds) | Pending validation | Coming soon |
+| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Available — Experimental | Coming soon | Coming soon |
 
 Each game requires its own compatible ModLoad and Graphics version. The Status column refers to ModLoad; Text Managers are released separately.
 
 **Reflexions and Bon Appétit! — Experimental:** Development and previous in-game tests used unauthorized (pirated) copies of the initial PC releases. Current Steam versions have not been tested; both ModLoad and existing translations are likely to be incompatible with newer builds. Native Windows validation of V007 is pending. No pirated game files or downloads are provided. The Reflexions Text Manager also has experimental compatibility.
 
-**Ninja Wars — Experimental:** The project owner reports successful translation loading through ModLoad. The recovered V005 build is prepared for publication; current Steam compatibility and the exact tested binary revision have not been independently established.
+**Ninja Wars — Experimental:** The project owner reports successful translation loading through ModLoad. The recovered V005 x64 build is available; current Steam compatibility and the exact tested binary revision have not been independently established.
+
+**Source availability:** Reflexions and Bon Appétit! V007 source archives have been prepared but are not yet uploaded to this repository. The exact Ninja Wars V005 source has not been recovered. All three downloadable releases are marked as pre-releases.
 
 ## Graphics
 
@@ -86,15 +88,17 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | Aguardando validação | Em desenvolvimento |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | Em breve | Em breve |
-| Reflexions | V007 — aguardando publicação | Experimental — apenas versões iniciais de PC | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve |
-| Bon Appétit! | V007 — aguardando publicação | Experimental — apenas versões iniciais de PC | Aguardando validação | Em breve |
-| Ninja Wars | V005 — aguardando publicação | Experimental — tradução relatada como funcional | Em breve | Em breve |
+| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | Disponível — Experimental (versões iniciais de PC) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Disponível — Experimental (versões iniciais de PC) | Aguardando validação | Em breve |
+| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Disponível — Experimental | Em breve | Em breve |
 
 Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics. A coluna Situação refere-se ao ModLoad; os Gerenciadores de Textos são publicados separadamente.
 
 **Reflexions e Bon Appétit! — Experimental:** O desenvolvimento e os testes anteriores dentro do jogo utilizaram cópias não autorizadas (piratas) das primeiras versões para PC. As versões atuais da Steam não foram testadas; tanto o ModLoad quanto as traduções existentes provavelmente serão incompatíveis com versões mais recentes. O teste nativo da V007 no Windows ainda está pendente. Não são fornecidos arquivos nem downloads de jogos piratas. O Gerenciador de Textos de Reflexions também possui compatibilidade experimental.
 
-**Ninja Wars — Experimental:** O autor relata que a tradução funcionou através do ModLoad. A versão V005 recuperada está preparada para publicação; a compatibilidade com a Steam atual e a revisão binária exata testada não foram confirmadas independentemente.
+**Ninja Wars — Experimental:** O autor relata que a tradução funcionou através do ModLoad. A versão V005 x64 recuperada está disponível; a compatibilidade com a Steam atual e a revisão binária exata testada não foram confirmadas independentemente.
+
+**Disponibilidade do código-fonte:** os pacotes de código da V007 de Reflexions e Bon Appétit! foram preparados, mas ainda não foram enviados a este repositório. O código exato da V005 de Ninja Wars não foi recuperado. As três versões disponíveis estão marcadas como pré-lançamentos.
 
 ## Graphics — Melhorias Gráficas
 
