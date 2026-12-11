@@ -1,6 +1,6 @@
 # SENRAN KAGURA Reflexions — Text Manager V1.0 Beta
 
-**Experimental compatibility — early PC builds only.** Development and previous in-game tests used unofficial (pirated) copies of the initial PC releases. Current Steam builds have not been tested. The manager, compatible ModLoad and translations made for the early builds may fail on current versions; incompatibilities are likely. Use your own lawful installation and intact originals. No original game files or copies of the game are distributed.
+**Experimental compatibility — initial PC release only.** In-game testing was performed only on the initial PC release of Reflexions. Current Steam versions have not been tested; the Text Manager, compatible ModLoad and existing translations may be incompatible with newer versions. No original game files are distributed.
 
 [Português — Brasil](README.pt-BR.md)
 
