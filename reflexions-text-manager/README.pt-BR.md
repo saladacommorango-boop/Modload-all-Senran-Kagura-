@@ -1,6 +1,6 @@
 # SENRAN KAGURA Reflexions — Gerenciador de Textos V1.0 Beta
 
-**Compatibilidade experimental — apenas as primeiras versões para PC.** O desenvolvimento e os testes anteriores dentro do jogo utilizaram cópias não oficiais (piratas) das primeiras versões lançadas para PC. As versões atuais da Steam não foram testadas. O gerenciador, o ModLoad correspondente e traduções feitas para as versões iniciais podem não funcionar nas versões atuais; incompatibilidades são prováveis. Utilize sua própria instalação legítima e arquivos originais intactos. Nenhum arquivo original ou cópia do jogo é distribuído.
+**Compatibilidade experimental — apenas a primeira versão para PC.** Os testes dentro do jogo foram realizados somente na primeira versão de Reflexions lançada para PC. As versões atuais da Steam não foram testadas; o Gerenciador de Textos, o ModLoad correspondente e as traduções existentes podem ser incompatíveis com versões mais recentes. Nenhum arquivo original do jogo é distribuído.
 
 [English](README.md)
 
