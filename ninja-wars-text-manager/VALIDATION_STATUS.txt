@@ -1,0 +1,7 @@
+Neptunia x SENRAN KAGURA Ninja Wars - Text Manager V1.0 Experimental
+
+Offline validation on supplied PC resources. Native TTB and BIN/LDS A8/SDF font expansion are experimental. In-game rendering, Windows and other builds have not been verified.
+9,462 records; four main text fonts already contain Russian. The auxiliary font 04 received 66 glyphs and one extra atlas page offline; numeric font 05 remained unchanged. Prior PT-BR TTB reimported.
+
+Validação offline com os recursos de PC fornecidos. A expansão das fontes BIN/LDS A8/SDF e o suporte a TTB são experimentais. Renderização no jogo, Windows e outras versões ainda não foram verificados.
+9.462 registros; quatro fontes principais já contêm russo. A fonte auxiliar 04 recebeu 66 glifos e uma página extra offline; a fonte numérica 05 permaneceu intacta. TTB PT-BR anterior reimportado.

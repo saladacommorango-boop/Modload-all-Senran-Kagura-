@@ -1,0 +1,12 @@
+Validação offline com os recursos originais de PC. A renderização dos glifos no jogo e a compatibilidade com outras versões ainda não foram confirmadas. O atlas GXT inglês tem células livres limitadas; fontes CUF separadas e páginas adicionais não são suportadas.
+
+SENRAN KAGURA Shinovi Versus - TEXT MANAGER V001 EXPERIMENTAL
+
+1. Python 3.10+ com Tkinter.
+2. INSTALL_DEPENDENCIES.bat
+3. START.bat
+4. Leia README.md / README.pt-BR.md.
+
+CSV russo: selecione Russo [experimental], importe o CSV separado e marque Alfabeto completo.
+Teste com os originais e um mod por vez.
+Validacao offline; teste no jogo e Windows pendente.

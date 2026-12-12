@@ -1,0 +1,5 @@
+Testado dentro do jogo apenas na primeira versão para PC. O teste do menu em russo foi confirmado pelo criador. Outros idiomas e as versões atuais da Steam não foram validados; o gerenciador, ModLoad e traduções existentes podem ser incompatíveis.
+
+BON APPETIT! TEXT MANAGER V1.0 BETA
+
+Instale Python 3.10+ com Tkinter. Execute INSTALL_DEPENDENCIES.bat e START.bat. Leia README.md ou README.pt-BR.md. Use os arquivos originais do jogo.

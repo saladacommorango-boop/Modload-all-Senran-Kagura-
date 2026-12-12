@@ -1,0 +1,7 @@
+SENRAN KAGURA Bon Appétit! - Text Manager V1.0 Beta
+
+Tested in-game on the initial PC release only. The Russian menu test was confirmed by the project creator. Other languages and current Steam versions have not been validated; the editor, ModLoad and existing translations may be incompatible.
+Native MRSC/MRDB text databases; automatic English MFT/MIB font expansion. 5,701 records. Russian test successful in-game on V001. The final package was not separately tested on Windows.
+
+Testado dentro do jogo apenas na primeira versão para PC. O teste do menu em russo foi confirmado pelo criador. Outros idiomas e as versões atuais da Steam não foram validados; o gerenciador, ModLoad e traduções existentes podem ser incompatíveis.
+Bancos nativos MRSC/MRDB; expansão automática da fonte inglesa MFT/MIB. 5.701 registros. Teste em russo confirmado no jogo na V001. O pacote final não foi testado separadamente no Windows.

@@ -1,0 +1,7 @@
+SENRAN KAGURA Burst Re:Newal - Text Manager V1.0 Experimental
+
+Adaptação independente experimental da interface comum, com leitor CAT nativo do Burst e codec de fontes existente do Burst. A validação estrutural dos textos passou nos três CATs ingleses fornecidos. As fontes originais do Burst não estavam disponíveis neste teste; a geração automática de glifos e a execução nativa no Windows/no jogo não foram verificadas.
+
+Instale Python 3.10+ com Tkinter. Extraia em pasta separada, execute `INSTALL_DEPENDENCIES.bat` e depois `START.bat`. Selecione os originais intactos, escolha o idioma, edite ou importe CSV e exporte. Inglês é o padrão; Português alterna a interface.
+
+Leia README.md ou README.pt-BR.md.

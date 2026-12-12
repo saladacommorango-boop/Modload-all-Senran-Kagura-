@@ -1,0 +1,12 @@
+Validação offline com os recursos de PC fornecidos. A expansão das fontes BIN/LDS A8/SDF e o suporte a TTB são experimentais. Renderização no jogo, Windows e outras versões ainda não foram verificados.
+
+Neptunia x SENRAN KAGURA Ninja Wars - TEXT MANAGER V001 EXPERIMENTAL
+
+1. Python 3.10+ com Tkinter.
+2. INSTALL_DEPENDENCIES.bat
+3. START.bat
+4. Leia README.md / README.pt-BR.md.
+
+CSV russo: selecione Russo [experimental], importe o CSV separado e marque Alfabeto completo.
+Teste com os originais e um mod por vez.
+Validacao offline; teste no jogo e Windows pendente.

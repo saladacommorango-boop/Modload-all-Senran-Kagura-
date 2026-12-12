@@ -1,0 +1,7 @@
+SENRAN KAGURA Shinovi Versus - Text Manager V1.0 Experimental
+
+Offline validation on the original PC resources. In-game glyph rendering and compatibility with other builds remain unverified. The English GXT atlas has limited free cells; separate CUF fonts and additional pages are not supported.
+18,867 records; English Unicode BIN/GXT font expansion; 126 Russian menu edits and 66 new glyphs validated offline. Prior text-only PT-BR mod reimported. Windows and in-game testing pending.
+
+Validação offline com os recursos originais de PC. A renderização dos glifos no jogo e a compatibilidade com outras versões ainda não foram confirmadas. O atlas GXT inglês tem células livres limitadas; fontes CUF separadas e páginas adicionais não são suportadas.
+18.867 registros; expansão da fonte Unicode inglesa BIN/GXT; 126 edições de menu em russo e 66 novos glifos validados offline. Reimportação de mod PT-BR somente texto. Testes no Windows e no jogo pendentes.
