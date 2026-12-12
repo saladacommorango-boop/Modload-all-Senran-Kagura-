@@ -11,9 +11,9 @@ This project aims to improve visual quality and make translations, texture modif
 | Game | ModLoad | Text Manager | Graphics | Status |
 | --- | --- | --- | --- | --- |
 | Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | In development | Available — Beta |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) · [Source](burst-text-manager) | In development | Available — Beta |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Source](burst-text-manager) | In development | Available — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Available — Beta |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) · [Source](shinovi-text-manager) | Coming soon | Available — Beta |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Source](shinovi-text-manager) | Coming soon | Available — Beta |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon | Available — Experimental (early PC builds) |
 | Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Source](bon-appetit-text-manager) | Coming soon | Available — Experimental (early PC builds) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Source](ninja-wars-text-manager) | Coming soon | Available — Experimental (early PC builds) |
@@ -85,9 +85,9 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 | Jogo | ModLoad | Gerenciador de Textos | Melhorias Gráficas | Situação |
 | --- | --- | --- | --- | --- |
 | Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | Em desenvolvimento | Disponível — Beta |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) · [Código](burst-text-manager) | Em desenvolvimento | Disponível — Beta |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Código](burst-text-manager) | Em desenvolvimento | Disponível — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Disponível — Beta |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) · [Código](shinovi-text-manager) | Em breve | Disponível — Beta |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Código](shinovi-text-manager) | Em breve | Disponível — Beta |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve | Disponível — Experimental (versões iniciais de PC) |
 | Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Código](bon-appetit-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Código](ninja-wars-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
