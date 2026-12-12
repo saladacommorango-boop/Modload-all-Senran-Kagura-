@@ -8,21 +8,21 @@ This project aims to improve visual quality and make translations, texture modif
 
 ## Downloads
 
-| Game | ModLoad | Status | Text Manager | Graphics |
+| Game | ModLoad | Text Manager | Graphics | Status |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | In development |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) | In development |
-| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) | Coming soon |
-| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | Available — Experimental (early PC builds) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon |
-| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Available — Experimental (early PC builds) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) | Coming soon |
-| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Available — Experimental | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) | Coming soon |
+| Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | In development | Available — Beta |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) · [Source](burst-text-manager) | In development | Available — Beta |
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Available — Beta |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) · [Source](shinovi-text-manager) | Coming soon | Available — Beta |
+| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon | Available — Experimental (early PC builds) |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Source](bon-appetit-text-manager) | Coming soon | Available — Experimental (early PC builds) |
+| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Source](ninja-wars-text-manager) | Coming soon | Available — Experimental (early PC builds) |
 
 Each game requires its own compatible ModLoad and Graphics version. The Status column refers to ModLoad; Text Managers are released separately.
 
-**Reflexions and Bon Appétit! — Experimental:** Development and previous in-game tests used unauthorized (pirated) copies of the initial PC releases. Current Steam versions have not been tested; both ModLoad and existing translations are likely to be incompatible with newer builds. Native Windows validation of V007 is pending. No pirated game files or downloads are provided. The Reflexions Text Manager also has experimental compatibility.
+**Reflexions and Bon Appétit! — Experimental:** In-game testing was performed on the initial PC releases. Current Steam versions have not been tested; ModLoad and existing translations may be incompatible with newer builds. Native Windows validation of V007 is pending. No original game files are distributed. The Reflexions Text Manager also has experimental compatibility.
 
-**Ninja Wars — Experimental:** The project owner reports successful translation loading through ModLoad. The recovered V005 x64 build is available; current Steam compatibility and the exact tested binary revision have not been independently established.
+**Ninja Wars — Experimental:** Testing was limited to early PC builds. The project owner reports successful translation loading through ModLoad. The recovered V005 x64 build is available; current Steam compatibility and the exact tested binary revision have not been independently established.
 
 **Source availability:** Reflexions and Bon Appétit! V007 source archives have been prepared but are not yet uploaded to this repository. The exact Ninja Wars V005 source has not been recovered. All three downloadable releases are marked as pre-releases.
 
@@ -82,21 +82,21 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 
 ## Downloads
 
-| Jogo | ModLoad | Situação | Gerenciador de Textos | Melhorias Gráficas |
+| Jogo | ModLoad | Gerenciador de Textos | Melhorias Gráficas | Situação |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | Em desenvolvimento |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) | Em desenvolvimento |
-| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) | Em breve |
-| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | Disponível — Experimental (versões iniciais de PC) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve |
-| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Disponível — Experimental (versões iniciais de PC) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) | Em breve |
-| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Disponível — Experimental | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) | Em breve |
+| Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | Em desenvolvimento | Disponível — Beta |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) · [Código](burst-text-manager) | Em desenvolvimento | Disponível — Beta |
+| Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Disponível — Beta |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) · [Código](shinovi-text-manager) | Em breve | Disponível — Beta |
+| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve | Disponível — Experimental (versões iniciais de PC) |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Código](bon-appetit-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
+| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Código](ninja-wars-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
 
 Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics. A coluna Situação refere-se ao ModLoad; os Gerenciadores de Textos são publicados separadamente.
 
-**Reflexions e Bon Appétit! — Experimental:** O desenvolvimento e os testes anteriores dentro do jogo utilizaram cópias não autorizadas (piratas) das primeiras versões para PC. As versões atuais da Steam não foram testadas; tanto o ModLoad quanto as traduções existentes provavelmente serão incompatíveis com versões mais recentes. O teste nativo da V007 no Windows ainda está pendente. Não são fornecidos arquivos nem downloads de jogos piratas. O Gerenciador de Textos de Reflexions também possui compatibilidade experimental.
+**Reflexions e Bon Appétit! — Experimental:** Os testes dentro do jogo foram realizados nas primeiras versões para PC. As versões atuais da Steam não foram testadas; o ModLoad e as traduções existentes podem ser incompatíveis com versões mais recentes. O teste nativo da V007 no Windows ainda está pendente. Nenhum arquivo original do jogo é distribuído. O Gerenciador de Textos de Reflexions também possui compatibilidade experimental.
 
-**Ninja Wars — Experimental:** O autor relata que a tradução funcionou através do ModLoad. A versão V005 x64 recuperada está disponível; a compatibilidade com a Steam atual e a revisão binária exata testada não foram confirmadas independentemente.
+**Ninja Wars — Experimental:** Os testes foram limitados às primeiras versões para PC. O autor relata que a tradução funcionou através do ModLoad. A versão V005 x64 recuperada está disponível; a compatibilidade com a Steam atual e a revisão binária exata testada não foram confirmadas independentemente.
 
 **Disponibilidade do código-fonte:** os pacotes de código da V007 de Reflexions e Bon Appétit! foram preparados, mas ainda não foram enviados a este repositório. O código exato da V005 de Ninja Wars não foi recuperado. As três versões disponíveis estão marcadas como pré-lançamentos.
 
