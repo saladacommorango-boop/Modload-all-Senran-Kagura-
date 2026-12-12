@@ -11,12 +11,12 @@ This project aims to improve visual quality and make translations, texture modif
 | Game | ModLoad | Status | Text Manager | Graphics |
 | --- | --- | --- | --- | --- |
 | Estival Versus | [V1](../../releases/tag/v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | In development |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | Pending validation | In development |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Available — Beta | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) | In development |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Available — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | Coming soon | Coming soon |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Available — Beta | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) | Coming soon |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | Available — Experimental (early PC builds) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon |
-| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Available — Experimental (early PC builds) | Pending validation | Coming soon |
-| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Available — Experimental | Coming soon | Coming soon |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Available — Experimental (early PC builds) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) | Coming soon |
+| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Available — Experimental | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) | Coming soon |
 
 Each game requires its own compatible ModLoad and Graphics version. The Status column refers to ModLoad; Text Managers are released separately.
 
@@ -85,12 +85,12 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 | Jogo | ModLoad | Situação | Gerenciador de Textos | Melhorias Gráficas |
 | --- | --- | --- | --- | --- |
 | Estival Versus | [V1](../../releases/tag/v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | Em desenvolvimento |
-| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | Aguardando validação | Em desenvolvimento |
+| Burst Re:Newal | [V1](../../releases/tag/burst-v1) | Disponível — Beta | [V1.0 Experimental](../../releases/tag/burst-text-manager-v1.0) | Em desenvolvimento |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | Disponível — Beta | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | Em breve | Em breve |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | Disponível — Beta | [V1.0 Experimental](../../releases/tag/shinovi-text-manager-v1.0-experimental) | Em breve |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | Disponível — Experimental (versões iniciais de PC) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve |
-| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Disponível — Experimental (versões iniciais de PC) | Aguardando validação | Em breve |
-| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Disponível — Experimental | Em breve | Em breve |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | Disponível — Experimental (versões iniciais de PC) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) | Em breve |
+| Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | Disponível — Experimental | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) | Em breve |
 
 Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics. A coluna Situação refere-se ao ModLoad; os Gerenciadores de Textos são publicados separadamente.
 
