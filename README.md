@@ -100,6 +100,14 @@ Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics
 
 **Disponibilidade do código-fonte:** os pacotes de código da V007 de Reflexions e Bon Appétit! foram preparados, mas ainda não foram enviados a este repositório. O código exato da V005 de Ninja Wars não foi recuperado. As três versões disponíveis estão marcadas como pré-lançamentos.
 
+## Traduções PT-BR
+
+| Jogo | Tradução | Situação |
+| --- | --- | --- |
+| Shinovi Versus | [V1.2 — Completa e sem texturas](../../releases/tag/shinovi-ptbr-v1.2) | Disponível — Beta |
+
+A tradução de Shinovi Versus requer o [ModLoad V1.3 Beta](../../releases/tag/shinovi-v1.3-beta). Baixe apenas uma variante e coloque o ZIP na pasta `modload`, sem extrair. Tradução assistida por IA, com o japonês como fonte primária; revisão linguística humana completa ainda pendente.
+
 ## Graphics — Melhorias Gráficas
 
 Graphics é um conjunto de melhorias de renderização desenvolvido especificamente para os jogos da franquia SENRAN KAGURA.
