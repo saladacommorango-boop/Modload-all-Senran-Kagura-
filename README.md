@@ -15,12 +15,12 @@ This project aims to improve visual quality and make translations, texture modif
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Available — Beta |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Source](shinovi-text-manager) | Coming soon | Available — Beta |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | [V1.0 Experimental](../../releases/tag/reflexions-graphics-v1.0-experimental) | Available — Experimental (early PC builds) |
-| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Source](bon-appetit-text-manager) | Coming soon | Available — Experimental (early PC builds) |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Source](bon-appetit-text-manager) | [V1.0 Experimental](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | Available — Experimental (early PC builds) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Source](ninja-wars-text-manager) | Coming soon | Available — Experimental (early PC builds) |
 
 Each game requires its own compatible ModLoad and Graphics version. The Status column refers to ModLoad; Text Managers are released separately.
 
-**Reflexions and Bon Appétit! — Experimental:** In-game testing was performed on the initial PC releases. Current Steam versions have not been tested; ModLoad and existing translations may be incompatible with newer builds. Native Windows validation of V007 is pending. No original game files are distributed. The Reflexions Text Manager also has experimental compatibility.
+**Reflexions and Bon Appétit! — Experimental:** In-game testing was performed on the initial PC releases. Current Steam versions have not been tested; ModLoad and existing translations may be incompatible with newer builds. Native Windows validation of V007 is pending. No original game files are distributed. Both Text Managers also have experimental compatibility.
 
 **Ninja Wars — Experimental:** Testing was limited to early PC builds. The project owner reports successful translation loading through ModLoad. The recovered V005 x64 build is available; current Steam compatibility and the exact tested binary revision have not been independently established.
 
@@ -51,9 +51,12 @@ Graphics features can be configured individually. The default settings prioritiz
 Some features are experimental, and availability may vary between games.
 
 - **Peach Ball — Available:** [Download V028 RC1](../../releases/tag/graphics-peach-ball-v028) | [Source code and documentation](graphics/peach-ball)
-- **Reflexions — Available (Experimental):** [Download V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental). Standalone graphics mod, compiled and tested in simulations; not validated in-game. Current Steam builds have not been tested.
+- **Reflexions — Available (Experimental):** [Download V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental) | [Source ZIP](graphics/REFLEXIONS_Graphics_V1.0_Source.zip)
+- **Bon Appétit! — Available (Experimental):** [Download V1.0](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | [Source ZIP](graphics/BON_APPETIT_Graphics_V1.0_Source.zip)
 - **Estival Versus — In development**
 - **Burst Re:Newal — In development**
+
+Reflexions (x64) and Bon Appétit! (x86) have standalone graphics builds with MSAA, FXAA and optional SMAA, selective anisotropic filtering and sharpening. Both public builds were compiled and tested in simulations, not validated in-game. Current Steam builds and native Windows selectors remain untested. Shadow resolution and internal render scale remain original.
 
 Graphics is distributed separately from ModLoad and does not require a translation mod.
 
@@ -90,12 +93,12 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Disponível — Beta |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Código](shinovi-text-manager) | Em breve | Disponível — Beta |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | [V1.0 Experimental](../../releases/tag/reflexions-graphics-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
-| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Código](bon-appetit-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
+| Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Código](bon-appetit-text-manager) | [V1.0 Experimental](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Código](ninja-wars-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
 
 Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics. A coluna Situação refere-se ao ModLoad; os Gerenciadores de Textos são publicados separadamente.
 
-**Reflexions e Bon Appétit! — Experimental:** Os testes dentro do jogo foram realizados nas primeiras versões para PC. As versões atuais da Steam não foram testadas; o ModLoad e as traduções existentes podem ser incompatíveis com versões mais recentes. O teste nativo da V007 no Windows ainda está pendente. Nenhum arquivo original do jogo é distribuído. O Gerenciador de Textos de Reflexions também possui compatibilidade experimental.
+**Reflexions e Bon Appétit! — Experimental:** Os testes dentro do jogo foram realizados nas primeiras versões para PC. As versões atuais da Steam não foram testadas; o ModLoad e as traduções existentes podem ser incompatíveis com versões mais recentes. O teste nativo da V007 no Windows ainda está pendente. Nenhum arquivo original do jogo é distribuído. Os gerenciadores de textos de ambos os jogos também possuem compatibilidade experimental.
 
 **Ninja Wars — Experimental:** Os testes foram limitados às primeiras versões para PC. O autor relata que a tradução funcionou através do ModLoad. A versão V005 x64 recuperada está disponível; a compatibilidade com a Steam atual e a revisão binária exata testada não foram confirmadas independentemente.
 
@@ -107,10 +110,13 @@ Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics
 | --- | --- | --- |
 | Shinovi Versus | [V1.2 — Completa e sem texturas](../../releases/tag/shinovi-ptbr-v1.2) | Disponível — Beta |
 | Reflexions | [V1.0 Experimental](../../releases/tag/reflexions-ptbr-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
+| Bon Appétit! | [V1.0 Experimental](../../releases/tag/bon-appetit-ptbr-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 
 A tradução de Shinovi Versus requer o [ModLoad V1.3 Beta](../../releases/tag/shinovi-v1.3-beta). Baixe apenas uma variante e coloque o ZIP na pasta `modload`, sem extrair. Tradução assistida por IA, com o japonês como fonte primária; revisão linguística humana completa ainda pendente.
 
 A tradução de Reflexions requer o [ModLoad V007 Experimental](../../releases/tag/reflexions-v007-experimentall). Coloque o ZIP da tradução na pasta `modload`, sem extrair, e selecione o inglês no jogo. Inclui textos e glifos, sem texturas traduzidas. Tradução assistida por IA, sem revisão linguística humana integral. As versões atuais da Steam não foram testadas. O Graphics é opcional e distribuído separadamente.
+
+A tradução de Bon Appétit! requer o [ModLoad V007 Experimental](../../releases/tag/bon-appetit-v007-experimental). Coloque o ZIP na pasta `modload`, sem extrair, e selecione o inglês no jogo. Inclui textos da história, menus e legendas; não inclui novos glifos nem texturas traduzidas. A exibição dos acentos depende das fontes do jogo. Tradução assistida por IA, sem revisão linguística humana integral. As versões atuais da Steam não foram testadas. O Graphics é independente e opcional.
 
 ## Graphics — Melhorias Gráficas
 
@@ -137,9 +143,12 @@ Os recursos do Graphics podem ser configurados individualmente. A configuração
 Alguns recursos são experimentais e sua disponibilidade pode variar entre os jogos.
 
 - **Peach Ball — Disponível:** [Baixar V028 RC1](../../releases/tag/graphics-peach-ball-v028) | [Código-fonte e documentação](graphics/peach-ball)
-- **Reflexions — Disponível (Experimental):** [Baixar V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental). Mod gráfico independente, compilado e testado em simulações, sem validação dentro do jogo. Versões atuais da Steam não testadas.
+- **Reflexions — Disponível (Experimental):** [Baixar V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental) | [Código-fonte ZIP](graphics/REFLEXIONS_Graphics_V1.0_Source.zip)
+- **Bon Appétit! — Disponível (Experimental):** [Baixar V1.0](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | [Código-fonte ZIP](graphics/BON_APPETIT_Graphics_V1.0_Source.zip)
 - **Estival Versus — Em desenvolvimento**
 - **Burst Re:Newal — Em desenvolvimento**
+
+Reflexions (x64) e Bon Appétit! (x86) possuem versões independentes do Graphics com MSAA, FXAA e SMAA opcional, filtragem anisotrópica seletiva e nitidez. As duas versões públicas foram compiladas e testadas em simulações, sem validação dentro do jogo. As versões atuais da Steam e os seletores no Windows nativo ainda não foram testados. A resolução das sombras e a escala interna permanecem originais.
 
 O Graphics é distribuído separadamente do ModLoad e não necessita de uma tradução instalada.
 
