@@ -14,7 +14,7 @@ This project aims to improve visual quality and make translations, texture modif
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Source](burst-text-manager) | In development | Available — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Available — Beta |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Source](shinovi-text-manager) | Coming soon | Available — Beta |
-| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | Coming soon | Available — Experimental (early PC builds) |
+| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | [V1.0 Experimental](../../releases/tag/reflexions-graphics-v1.0-experimental) | Available — Experimental (early PC builds) |
 | Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Source](bon-appetit-text-manager) | Coming soon | Available — Experimental (early PC builds) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Source](ninja-wars-text-manager) | Coming soon | Available — Experimental (early PC builds) |
 
@@ -51,6 +51,7 @@ Graphics features can be configured individually. The default settings prioritiz
 Some features are experimental, and availability may vary between games.
 
 - **Peach Ball — Available:** [Download V028 RC1](../../releases/tag/graphics-peach-ball-v028) | [Source code and documentation](graphics/peach-ball)
+- **Reflexions — Available (Experimental):** [Download V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental). Standalone graphics mod, compiled and tested in simulations; not validated in-game. Current Steam builds have not been tested.
 - **Estival Versus — In development**
 - **Burst Re:Newal — In development**
 
@@ -88,7 +89,7 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Código](burst-text-manager) | Em desenvolvimento | Disponível — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Disponível — Beta |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Código](shinovi-text-manager) | Em breve | Disponível — Beta |
-| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | Em breve | Disponível — Experimental (versões iniciais de PC) |
+| Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | [V1.0 Experimental](../../releases/tag/reflexions-graphics-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 | Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Código](bon-appetit-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Código](ninja-wars-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
 
@@ -105,8 +106,11 @@ Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics
 | Jogo | Tradução | Situação |
 | --- | --- | --- |
 | Shinovi Versus | [V1.2 — Completa e sem texturas](../../releases/tag/shinovi-ptbr-v1.2) | Disponível — Beta |
+| Reflexions | [V1.0 Experimental](../../releases/tag/reflexions-ptbr-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 
 A tradução de Shinovi Versus requer o [ModLoad V1.3 Beta](../../releases/tag/shinovi-v1.3-beta). Baixe apenas uma variante e coloque o ZIP na pasta `modload`, sem extrair. Tradução assistida por IA, com o japonês como fonte primária; revisão linguística humana completa ainda pendente.
+
+A tradução de Reflexions requer o [ModLoad V007 Experimental](../../releases/tag/reflexions-v007-experimentall). Coloque o ZIP da tradução na pasta `modload`, sem extrair, e selecione o inglês no jogo. Inclui textos e glifos, sem texturas traduzidas. Tradução assistida por IA, sem revisão linguística humana integral. As versões atuais da Steam não foram testadas. O Graphics é opcional e distribuído separadamente.
 
 ## Graphics — Melhorias Gráficas
 
@@ -133,6 +137,7 @@ Os recursos do Graphics podem ser configurados individualmente. A configuração
 Alguns recursos são experimentais e sua disponibilidade pode variar entre os jogos.
 
 - **Peach Ball — Disponível:** [Baixar V028 RC1](../../releases/tag/graphics-peach-ball-v028) | [Código-fonte e documentação](graphics/peach-ball)
+- **Reflexions — Disponível (Experimental):** [Baixar V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental). Mod gráfico independente, compilado e testado em simulações, sem validação dentro do jogo. Versões atuais da Steam não testadas.
 - **Estival Versus — Em desenvolvimento**
 - **Burst Re:Newal — Em desenvolvimento**
 
