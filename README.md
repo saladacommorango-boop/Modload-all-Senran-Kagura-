@@ -13,7 +13,7 @@ This project aims to improve visual quality and make translations, texture modif
 | Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | In development | Available — Beta |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Source](burst-text-manager) | In development | Available — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Available — Beta |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Source](shinovi-text-manager) | Coming soon | Available — Beta |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Source](shinovi-text-manager) | Not planned | Available — Beta |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Source](reflexions-text-manager) — Experimental | [V1.0 Experimental](../../releases/tag/reflexions-graphics-v1.0-experimental) | Available — Experimental (early PC builds) |
 | Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Source](bon-appetit-text-manager) | [V1.0 Experimental](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | Available — Experimental (early PC builds) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Source](ninja-wars-text-manager) | Coming soon | Available — Experimental (early PC builds) |
@@ -55,6 +55,7 @@ Some features are experimental, and availability may vary between games.
 - **Bon Appétit! — Available (Experimental):** [Download V1.0](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | [Source ZIP](graphics/BON_APPETIT_Graphics_V1.0_Source.zip)
 - **Estival Versus — In development**
 - **Burst Re:Newal — In development**
+- **Shinovi Versus — No Graphics planned:** an existing third-party graphics mod is available; this project will not develop a competing graphics package. ModLoad, Text Manager and PT-BR translation remain available.
 
 Reflexions (x64) and Bon Appétit! (x86) have standalone graphics builds with MSAA, FXAA and optional SMAA, selective anisotropic filtering and sharpening. Both public builds were compiled and tested in simulations, not validated in-game. Current Steam builds and native Windows selectors remain untested. Shadow resolution and internal render scale remain original.
 
@@ -91,7 +92,7 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 | Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | Em desenvolvimento | Disponível — Beta |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Código](burst-text-manager) | Em desenvolvimento | Disponível — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Disponível — Beta |
-| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Código](shinovi-text-manager) | Em breve | Disponível — Beta |
+| Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Código](shinovi-text-manager) | Não planejado | Disponível — Beta |
 | Reflexions | [V007 Experimental](../../releases/tag/reflexions-v007-experimentall) | [V1.0 Beta](../../releases/tag/reflexions-text-manager-v1.0-beta) · [Código](reflexions-text-manager) — Experimental | [V1.0 Experimental](../../releases/tag/reflexions-graphics-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 | Bon Appétit! | [V007 Experimental](../../releases/tag/bon-appetit-v007-experimental) | [V1.0 Beta — Experimental](../../releases/tag/bon-appetit-text-manager-v1.0-beta) · [Código](bon-appetit-text-manager) | [V1.0 Experimental](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 | Ninja Wars | [V005 Experimental](../../releases/tag/ninja-wars-v005-experimental) | [V1.0 Experimental](../../releases/tag/ninja-wars-text-manager-v1.0-experimental) · [Código](ninja-wars-text-manager) | Em breve | Disponível — Experimental (versões iniciais de PC) |
@@ -147,6 +148,7 @@ Alguns recursos são experimentais e sua disponibilidade pode variar entre os jo
 - **Bon Appétit! — Disponível (Experimental):** [Baixar V1.0](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | [Código-fonte ZIP](graphics/BON_APPETIT_Graphics_V1.0_Source.zip)
 - **Estival Versus — Em desenvolvimento**
 - **Burst Re:Newal — Em desenvolvimento**
+- **Shinovi Versus — Sem Graphics próprio:** já existe um mod gráfico de terceiros; este projeto não desenvolverá um pacote gráfico concorrente. ModLoad, Gerenciador de Textos e tradução PT-BR continuam disponíveis.
 
 Reflexions (x64) e Bon Appétit! (x86) possuem versões independentes do Graphics com MSAA, FXAA e SMAA opcional, filtragem anisotrópica seletiva e nitidez. As duas versões públicas foram compiladas e testadas em simulações, sem validação dentro do jogo. As versões atuais da Steam e os seletores no Windows nativo ainda não foram testados. A resolução das sombras e a escala interna permanecem originais.
 
