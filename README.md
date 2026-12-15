@@ -10,7 +10,7 @@ This project aims to improve visual quality and make translations, texture modif
 
 | Game | ModLoad | Text Manager | Graphics | Status |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | [V044](../../releases/tag/estival-graphics-v044) | Available — Beta |
+| Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Source](estival-text-manager) | [V045 RC1](../../releases/tag/estival-graphics) | Available — Beta |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Source](burst-text-manager) | In development | Available — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Source](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Available — Beta |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Source](shinovi-text-manager) | Not planned | Available — Beta |
@@ -53,7 +53,7 @@ Some features are experimental, and availability may vary between games.
 - **Peach Ball — Available:** [Download V028 RC1](../../releases/tag/graphics-peach-ball-v028) | [Source code and documentation](graphics/peach-ball)
 - **Reflexions — Available (Experimental):** [Download V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental) | [Source ZIP](graphics/REFLEXIONS_Graphics_V1.0_Source.zip)
 - **Bon Appétit! — Available (Experimental):** [Download V1.0](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | [Source ZIP](graphics/BON_APPETIT_Graphics_V1.0_Source.zip)
-- **Estival Versus — Available (V044, pre-release):** [Download V044](../../releases/tag/estival-graphics-v044). Six profiles: MSAA 2x/4x/8x with original or optional experimental HD shadows (2304 × 2304). HD shadows may amplify artifacts already present in the original game. The exact corresponding V044 source has not been recovered; earlier source is not presented as matching.
+- **Estival Versus — Available (V045 RC1, pre-release):** [Download and source code](../../releases/tag/estival-graphics). Six profiles: MSAA 2x/4x/8x with original or optional experimental HD shadows (2304 × 2304). HD shadows may amplify existing game artifacts. V045 includes matching source code and passed offline tests; in-game validation remains unconfirmed.
 - **Burst Re:Newal — In development**
 - **Shinovi Versus — No Graphics planned:** an existing third-party graphics mod is available; this project will not develop a competing graphics package. ModLoad, Text Manager and PT-BR translation remain available.
 - **Ninja Wars — No Graphics planned.**
@@ -90,7 +90,7 @@ O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a 
 
 | Jogo | ModLoad | Gerenciador de Textos | Melhorias Gráficas | Situação |
 | --- | --- | --- | --- | --- |
-| Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | [V044](../../releases/tag/estival-graphics-v044) | Disponível — Beta |
+| Estival Versus | [V1](../../releases/tag/v1.0) | [V1.0 Beta](../../releases/tag/estival-text-manager-v1.0-beta) · [Código](estival-text-manager) | [V045 RC1](../../releases/tag/estival-graphics) | Disponível — Beta |
 | Burst Re:Newal | [V1](../../releases/tag/burst-v1) | [V1.0 Beta](../../releases/tag/burst-text-manager-v1.0) · [Código](burst-text-manager) | Em desenvolvimento | Disponível — Beta |
 | Peach Ball | [V1](../../releases/tag/peach-ball-v1.0) | [V1.0 Beta](../../releases/tag/peach-ball-text-manager-v1.0-beta) · [Código](peach-ball-text-manager) | [V028 RC1](../../releases/tag/graphics-peach-ball-v028) | Disponível — Beta |
 | Shinovi Versus | [V1.3](../../releases/tag/shinovi-v1.3-beta) | [V1.0 Beta](../../releases/tag/shinovi-text-manager-v1.0) · [Código](shinovi-text-manager) | Não planejado | Disponível — Beta |
@@ -150,7 +150,7 @@ Alguns recursos são experimentais e sua disponibilidade pode variar entre os jo
 - **Peach Ball — Disponível:** [Baixar V028 RC1](../../releases/tag/graphics-peach-ball-v028) | [Código-fonte e documentação](graphics/peach-ball)
 - **Reflexions — Disponível (Experimental):** [Baixar V1.0](../../releases/tag/reflexions-graphics-v1.0-experimental) | [Código-fonte ZIP](graphics/REFLEXIONS_Graphics_V1.0_Source.zip)
 - **Bon Appétit! — Disponível (Experimental):** [Baixar V1.0](../../releases/tag/bon-appetit-graphics-v1.0-experimental) | [Código-fonte ZIP](graphics/BON_APPETIT_Graphics_V1.0_Source.zip)
-- **Estival Versus — Disponível (V044, pré-lançamento):** [Baixar V044](../../releases/tag/estival-graphics-v044). Seis perfis: MSAA 2x/4x/8x com sombras originais ou sombras HD experimentais opcionais (2304 × 2304). As sombras HD podem intensificar os artefatos já presentes no jogo original. O código-fonte exato da V044 ainda não foi recuperado; versões anteriores não são apresentadas como correspondentes.
+- **Estival Versus — Disponível (V045 RC1, pré-lançamento):** [Download e código-fonte](../../releases/tag/estival-graphics). Seis perfis: MSAA 2x/4x/8x com sombras originais ou sombras HD experimentais opcionais (2304 × 2304). As sombras HD podem intensificar artefatos existentes no jogo. A V045 inclui o código-fonte correspondente e passou nos testes offline; a validação dentro do jogo ainda não foi confirmada.
 - **Burst Re:Newal — Em desenvolvimento**
 - **Shinovi Versus — Sem Graphics próprio:** já existe um mod gráfico de terceiros; este projeto não desenvolverá um pacote gráfico concorrente. ModLoad, Gerenciador de Textos e tradução PT-BR continuam disponíveis.
 - **Ninja Wars — Sem Graphics próprio.**
