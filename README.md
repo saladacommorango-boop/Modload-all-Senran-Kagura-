@@ -113,12 +113,15 @@ Cada jogo necessita de sua própria versão compatível do ModLoad e do Graphics
 | Shinovi Versus | [V1.2 — Completa e sem texturas](../../releases/tag/shinovi-ptbr-v1.2) | Disponível — Beta |
 | Reflexions | [V1.0 Experimental](../../releases/tag/reflexions-ptbr-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 | Bon Appétit! | [V1.0 Experimental](../../releases/tag/bon-appetit-ptbr-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
+| Ninja Wars | [V1.0 Experimental](../../releases/tag/ninja-wars-ptbr-v1.0-experimental) | Disponível — Experimental (versões iniciais de PC) |
 
 A tradução de Shinovi Versus requer o [ModLoad V1.3 Beta](../../releases/tag/shinovi-v1.3-beta). Baixe apenas uma variante e coloque o ZIP na pasta `modload`, sem extrair. Tradução assistida por IA, com o japonês como fonte primária; revisão linguística humana completa ainda pendente.
 
 A tradução de Reflexions requer o [ModLoad V007 Experimental](../../releases/tag/reflexions-v007-experimentall). Coloque o ZIP da tradução na pasta `modload`, sem extrair, e selecione o inglês no jogo. Inclui textos e glifos, sem texturas traduzidas. Tradução assistida por IA, sem revisão linguística humana integral. As versões atuais da Steam não foram testadas. O Graphics é opcional e distribuído separadamente.
 
 A tradução de Bon Appétit! requer o [ModLoad V007 Experimental](../../releases/tag/bon-appetit-v007-experimental). Coloque o ZIP na pasta `modload`, sem extrair, e selecione o inglês no jogo. Inclui textos da história, menus e legendas; não inclui novos glifos nem texturas traduzidas. A exibição dos acentos depende das fontes do jogo. Tradução assistida por IA, sem revisão linguística humana integral. As versões atuais da Steam não foram testadas. O Graphics é independente e opcional.
+
+A tradução de Ninja Wars requer o [ModLoad V005 Experimental](../../releases/tag/ninja-wars-v005-experimental). Coloque o ZIP da tradução na pasta `modload`, sem extrair, e selecione o inglês no jogo. Inclui a tradução de textos V008A preservada em patch diferencial, sem texturas traduzidas. O arquivo-base deve corresponder ao SHA256 indicado na página da versão. Tradução assistida por IA, sem revisão linguística humana integral confirmada. A compatibilidade com a Steam atual não foi testada. Não há Graphics próprio planejado para este jogo.
 
 ## Graphics — Melhorias Gráficas
 
