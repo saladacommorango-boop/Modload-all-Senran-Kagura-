@@ -33,9 +33,8 @@ o instalador cria backup fora da pasta `romfs` ativa.
 
 ## Estado
 
-A reconstrução e os destinos passaram por testes automatizados do projeto;
-a instalação real e a apresentação em jogo no Azahar ainda precisam ser
-confirmadas pelo usuário. CIA, imagem criptografada, edição JP/EUR e formatos
+A reconstrução e os destinos passaram por testes automatizados do projeto.
+O autor também confirmou o funcionamento da tradução no Azahar. CIA, imagem criptografada, edição JP/EUR e formatos
 comprimidos não são aceitos pelo instalador V022. Updates ou mods que alterem
 os mesmos arquivos podem causar conflito. Este pacote não inclui texturas HD.
 
