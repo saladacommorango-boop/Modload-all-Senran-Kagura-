@@ -1,4 +1,8 @@
-# SENRAN KAGURA — ModLoad & Modding Tools
+# SENRAN KAGURA — Traduções PT-BR, ModLoads e ferramentas
+
+Traduções em português brasileiro para jogos SENRAN KAGURA, ModLoads, gerenciadores de texto e textura e melhorias gráficas. Inclui *Senran Kagura 2: Deep Crimson* para Azahar (3DS) e projetos para PC.
+
+**Encontre o que procura:** [Traduções PT-BR](#traduções-pt-br) · [ModLoads para PC](#downloads-1) · [Ferramentas de modding](#ferramentas-de-modding) · [Melhorias gráficas](#graphics--melhorias-gráficas). As traduções têm páginas próprias de download e instalação; o ModLoad não é necessário para a tradução no Azahar.
 
 ## English
 
@@ -82,7 +86,7 @@ Always back up existing files before installing a mod.
 
 ## Português — Brasil
 
-Uma coleção de ModLoaders, melhorias gráficas e ferramentas de modding para os jogos da franquia SENRAN KAGURA no PC.
+Este repositório reúne traduções de SENRAN KAGURA para português brasileiro (PT-BR), ModLoads para PC, ferramentas de texto e textura e melhorias gráficas. A tradução de *Senran Kagura 2: Deep Crimson* é para o emulador Azahar (3DS).
 
 O objetivo deste projeto é melhorar a qualidade visual dos jogos e facilitar a criação, instalação e gerenciamento de traduções, modificações de texturas e outros mods da comunidade.
 
